@@ -3,7 +3,8 @@ import gzip
 import csv
 import logging
 import re
-from multiprocessing import Pool, freeze_support
+from multiprocessing import Manager, Pool, freeze_support
+from multiprocessing.util import Finalize
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Generator, List, Tuple
@@ -18,12 +19,16 @@ from mwparserfromhell.nodes.wikilink import Wikilink
 from mwparserfromhell.wikicode import Wikicode
 
 from elements import Etymology
-from templates import parse_template, unparsed_templates
+from templates import parse_template
+import templates as templates_mod
 
 NAMESPACE = "{http://www.mediawiki.org/xml/export-0.10/}"
 
 WIKI_FILENAME = "enwiktionary-latest-pages-articles.xml.bz2"
-WIKTIONARY_URL = "https://dumps.wikimedia.your.org/enwiktionary/latest/{}".format(WIKI_FILENAME)
+WIKTIONARY_URLS = [
+    "https://dumps.wikimedia.org/enwiktionary/latest/{}".format(WIKI_FILENAME),
+    "https://dumps.wikimedia.your.org/enwiktionary/latest/{}".format(WIKI_FILENAME),
+]
 
 
 DOWNLOAD_PATH = Path("/tmp").joinpath(WIKI_FILENAME)
@@ -35,38 +40,63 @@ def tag(s: str):
     return NAMESPACE + s
 
 
-def download(url: str) -> None:
+def download(urls: list) -> None:
     """
-    Downloads the file at the URL to `DOWNLOAD_PATH`
+    Downloads the file at the first reachable URL to `DOWNLOAD_PATH`, streaming to disk.
     """
     if DOWNLOAD_PATH.exists():
         logging.info("File already exists, skipping download.")
         return
 
-    logging.info("Downloading {}".format(url))
-    r = requests.get(url)
-    with open(DOWNLOAD_PATH, 'wb') as f:
-        f.write(r.content)
-    logging.info("Downloaded {}".format(url))
+    for url in urls:
+        try:
+            logging.info("Downloading {}".format(url))
+            with requests.get(url, stream=True, timeout=60) as r:
+                r.raise_for_status()
+                with open(DOWNLOAD_PATH, 'wb') as f:
+                    for chunk in r.iter_content(chunk_size=1024 * 1024):
+                        if chunk:
+                            f.write(chunk)
+            logging.info("Downloaded {}".format(url))
+            return
+        except Exception as e:
+            logging.warning("Failed to download {}: {}".format(url, e))
+    raise RuntimeError("All download URLs failed.")
+
+def init_worker(shared_unparsed):
+    templates_mod.unparsed_templates = shared_unparsed
+    Finalize(None, templates_mod.flush_unparsed, exitpriority=16)
+
 
 def write_all():
+    manager = Manager()
+    shared_unparsed = manager.dict()
     with gzip.open(ETYMOLOGY_PATH, "wt") as f_out:
         writer = csv.writer(f_out)
         writer.writerow(Etymology.header())
         entries_parsed = 0
         time = datetime.now()
-        for etys in Pool().imap_unordered(parse_wikitext, stream_terms()):
-            if not etys:
-                continue
-            rows = [e.to_row() for e in etys]
-            entries_parsed += len(rows)
-            writer.writerows(rows)
-            elapsed = (datetime.now() - time)
-            if elapsed.total_seconds() > 1:
-                elapsed -= timedelta(microseconds=elapsed.microseconds)
-            if entries_parsed % 1000 == 0:
-                print(f"Entries parsed: {entries_parsed} Time elapsed: {elapsed} "
-                      f"Entries per second: {entries_parsed // elapsed.total_seconds()}{' ' * 10}", end="\r", flush=True)
+        pool = Pool(initializer=init_worker, initargs=(shared_unparsed,))
+        try:
+            for etys in pool.imap_unordered(parse_wikitext, stream_terms()):
+                if not etys:
+                    continue
+                rows = [e.to_row() for e in etys]
+                entries_parsed += len(rows)
+                writer.writerows(rows)
+                elapsed = (datetime.now() - time)
+                if elapsed.total_seconds() > 1:
+                    elapsed -= timedelta(microseconds=elapsed.microseconds)
+                if entries_parsed % 1000 == 0:
+                    print(f"Entries parsed: {entries_parsed} Time elapsed: {elapsed} "
+                          f"Entries per second: {entries_parsed // elapsed.total_seconds()}{' ' * 10}", end="\r", flush=True)
+        finally:
+            pool.close()
+            pool.join()
+    print()
+    print("Unparsed templates (top 50):")
+    print(dict(sorted(shared_unparsed.items(), key=lambda x: x[1], reverse=True)[:50]))
+    manager.shutdown()
 
 
 def stream_terms() -> Generator[Tuple[str, str], None, None]:
@@ -258,6 +288,5 @@ def inherited(t: Template) -> Generator[List[str], None, None]:
 
 if __name__ == "__main__":
     logging.basicConfig(level="INFO")
-    download(WIKTIONARY_URL)
+    download(WIKTIONARY_URLS)
     write_all()
-    print(dict(sorted(unparsed_templates.items(), key=lambda x: x[1], reverse=True)))
