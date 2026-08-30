@@ -1,5 +1,6 @@
 import logging
 import re
+from functools import partial
 from multiprocessing import Manager
 from enum import Enum
 from typing import Callable, List
@@ -24,7 +25,13 @@ def flush_unparsed() -> None:
 
 
 def _positional(template: Template) -> List:
-    return [param for param in template.params if not param.showkey]
+    positional = []
+    for param in template.params:
+        name = str(param.name).strip()
+        if name.isdigit():
+            positional.append((int(name), str(param.value)))
+    positional.sort(key=lambda x: x[0])
+    return [v for _, v in positional]
 
 
 def _src_term(p: List, idx: int, term: str):
@@ -176,7 +183,35 @@ def get_template_parser(template_name: str) -> Callable[[str, str, Template], Et
         "qualifier": default_func,
         "nb...": default_func,
         "rfv-etym": default_func,
-        "inflection of": default_func
+        "inflection of": default_func,
+        # Modern etymology template aliases (2024+)
+        "uder": derived,
+        "undefined derivation": derived,
+        "clq": calque,
+        "sl": semantic_loan,
+        "clip": clipping,
+        "abbrev": abbreviation,
+        "dbt": doublet,
+        "deverbal": derived_simple,
+        "rdp": derived_simple,
+        "reduplication": derived_simple,
+        "surf": derived_components,
+        "surface analysis": derived_components,
+        "univerbation": derived_components,
+        "m-g": mention,
+        "mention-gloss": mention,
+        "internationalism": default_func,
+        "intnat": default_func,
+        "coin": default_func,
+        "coinage": default_func,
+        "undefined": default_func,
+        # Language-fixed compound/etymology templates
+        "ja-com": partial(_fixed_lang, code="ja", reltype=RelType.Compound.value),
+        "ja-compound": partial(_fixed_lang, code="ja", reltype=RelType.Compound.value),
+        "ko-etym-sino": partial(_fixed_lang, code="zh", reltype=RelType.Derived.value),
+        "ko-etym-Sino": partial(_fixed_lang, code="zh", reltype=RelType.Derived.value),
+        "ko-etym-native": partial(_fixed_lang, code="ko", reltype=RelType.Derived.value),
+        "vi-etym-sino": partial(_fixed_lang, code="zh", reltype=RelType.Derived.value),
     }
     parse_dict["etymon"] = etymon
     parse_dict["ety"] = etymon
@@ -189,7 +224,7 @@ def derived(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 2:
         return []
     return Etymology(
@@ -207,7 +242,7 @@ def borrowed(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 2:
         return []
     return Etymology(
@@ -226,7 +261,7 @@ def learned_borrowing(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 2:
         return []
     return Etymology(
@@ -245,7 +280,7 @@ def semi_learned_borrowing(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 2:
         return []
     return Etymology(
@@ -264,7 +299,7 @@ def unadapted_borrowing(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 2:
         return []
     return Etymology(
@@ -283,7 +318,7 @@ def orthographic_borrowing(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 2:
         return []
     return Etymology(
@@ -301,7 +336,7 @@ def inherited(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 2:
         return []
     return Etymology(
@@ -319,7 +354,7 @@ def root(term: str, lang: str, template: Template):
 
     Params: (lang, PIE root 1, PIE root n...)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     etys = []
     for i, root in enumerate(p[2:]):
         etys.append(
@@ -340,7 +375,7 @@ def pie_root(term: str, lang: str, template: Template):
 
     Params: (lang, PIE root 1, PIE root n...)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     etys = []
     for i, root in enumerate(p[1:]):
         etys.append(
@@ -361,7 +396,7 @@ def affix(term: str, lang: str, template: Template):
 
     Params: (lang, word part 1, word part n....)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     etys = []
     for i, root in enumerate(p[1:]):
         etys.append(
@@ -382,7 +417,7 @@ def prefix(term: str, lang: str, template: Template):
 
     Params: (lang, prefix, root)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     pre = Etymology(
         term=term,
         lang=lang,
@@ -410,7 +445,7 @@ def confix(term: str, lang: str, template: Template):
 
     Params: (lang, prefix, confix root 1, confix root n..., suffix)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     etys = []
     etys.append(
         Etymology(
@@ -451,7 +486,7 @@ def suffix(term: str, lang: str, template: Template):
 
     Params: (lang, root, suffix)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 3:
         return []
     suf = Etymology(
@@ -478,7 +513,7 @@ def compound(term: str, lang: str, template: Template):
 
     Params: (source lang, word part 1, word part n...)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     etys = []
     for i, root in enumerate(p[1:]):
         etys.append(
@@ -500,7 +535,7 @@ def blend(term: str, lang: str, template: Template):
 
     Params: (lang, word part 1, word part n...)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     etys = []
     for i, root in enumerate(p[1:]):
         etys.append(
@@ -521,7 +556,7 @@ def clipping(term: str, lang: str, template: Template):
 
     Params: (lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 1:
         return []
     return Etymology(
@@ -540,7 +575,7 @@ def abbreviation(term: str, lang: str, template: Template):
 
     Params: (lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 1:
         return []
     return Etymology(
@@ -558,7 +593,7 @@ def initialism(term: str, lang: str, template: Template):
 
     Params: (lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 1:
         return []
     return Etymology(
@@ -579,7 +614,7 @@ def back_form(term: str, lang: str, template: Template):
 
     Params: (lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 1:
         return []
     return Etymology(
@@ -598,7 +633,7 @@ def doublet(term: str, lang: str, template: Template):
 
     Params: (lang, word part 1, word part n...)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     etys = []
     for i, doub in enumerate(p[1:]):
         etys.append(
@@ -619,7 +654,7 @@ def onomatopoeic(term: str, lang: str, template: Template):
 
     Params: (lang)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     return Etymology(
         term=term,
         lang=lang,
@@ -636,7 +671,7 @@ def calque(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 2:
         return []
     return Etymology(
@@ -655,7 +690,7 @@ def semantic_loan(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 2:
         return []
     return Etymology(
@@ -673,7 +708,7 @@ def named_after(term: str, lang: str, template: Template):
 
     Params: (lang, person's name)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 1:
         return []
     return Etymology(
@@ -695,7 +730,7 @@ def phono_semantic_matching(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 2:
         return []
     return Etymology(
@@ -713,7 +748,7 @@ def mention(term: str, lang: str, template: Template):
 
     Params: (source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 1:
         return []
     return Etymology(
@@ -733,7 +768,7 @@ def cognate(term: str, lang: str, template: Template):
 
     Params: (source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 1:
         return []
     return Etymology(
@@ -752,7 +787,7 @@ def non_cognate(term: str, lang: str, template: Template):
 
     Params: (source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     if len(p) < 1:
         return []
     return Etymology(
@@ -898,6 +933,66 @@ def etymon(term: str, lang: str, template: Template):
     return etys
 
 
+def derived_simple(term: str, lang: str, template: Template):
+    """
+    Modern single-language derivation templates such as {{deverbal}}, {{rdp}}.
+
+    Params: (lang, source word)
+    """
+    p = _positional(template)
+    if len(p) < 1:
+        return []
+    return Etymology(
+        term=term,
+        lang=lang,
+        reltype=RelType.Derived.value,
+        related_lang=str(p[0]),
+        related_term=_src_term(p, 1, term)
+    )
+
+
+def derived_components(term: str, lang: str, template: Template):
+    """
+    Modern multi-component derivation templates such as {{surf}} and {{univerbation}}.
+
+    Params: (lang, component 1, component n...)
+    """
+    p = _positional(template)
+    etys = []
+    for i, c in enumerate(p[1:]):
+        etys.append(
+            Etymology(
+                term=term,
+                lang=lang,
+                reltype=RelType.Derived.value,
+                related_lang=str(p[0]),
+                related_term=str(c),
+                position=i
+            ))
+    return etys
+
+
+def _fixed_lang(term: str, lang: str, template: Template, code: str, reltype: str):
+    """
+    Language-fixed etymology templates (e.g. {{ja-compound}}, {{vi-etym-sino}}) whose
+    positional params are components/terms of a fixed source language.
+    """
+    p = _positional(template)
+    etys = []
+    for i, c in enumerate(p):
+        c = str(c).strip()
+        if c:
+            etys.append(Etymology(
+                term=term,
+                lang=lang,
+                reltype=reltype,
+                related_lang=code,
+                related_term=c,
+                position=i
+            ))
+    return etys
+
+
 def derived_parsed(term: str, lang: str, template: Template):
     """
     Same as derived, but a custom solution that automatically parses etyl templates in which the word is located
@@ -905,7 +1000,7 @@ def derived_parsed(term: str, lang: str, template: Template):
 
     Params: (lang, source lang, source word)
     """
-    p = [param for param in template.params if not param.showkey]
+    p = _positional(template)
     return Etymology(
         term=term,
         lang=lang,
