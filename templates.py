@@ -1,14 +1,37 @@
 import logging
+import re
 from multiprocessing import Manager
 from enum import Enum
 from typing import Callable, List
 
 from mwparserfromhell.nodes.template import Template
 
-from elements import Etymology
+from elements import Etymology, lang_dict
 
 
 unparsed_templates = dict()
+_local_unparsed = {}
+
+
+def _record_unparsed(template_name: str) -> None:
+    _local_unparsed[template_name] = _local_unparsed.get(template_name, 0) + 1
+
+
+def flush_unparsed() -> None:
+    for name, count in _local_unparsed.items():
+        unparsed_templates[name] = unparsed_templates.get(name, 0) + count
+    _local_unparsed.clear()
+
+
+def _positional(template: Template) -> List:
+    return [param for param in template.params if not param.showkey]
+
+
+def _src_term(p: List, idx: int, term: str):
+    if len(p) > idx and str(p[idx]).strip():
+        return str(p[idx])
+    return term
+
 
 class RelType(Enum):
     Inherited = "inherited_from"
@@ -47,8 +70,7 @@ class RelType(Enum):
 def parse_template(template_name: str, term: str, lang: str, template: Template) -> List[Etymology]:
     parser_func = get_template_parser(template_name.strip())
     if not parser_func:
-        counter = unparsed_templates.get(template_name, 0)
-        unparsed_templates[template_name] = counter + 1
+        _record_unparsed(template_name)
         logging.debug(f"Unrecognized template name `{template_name}` (term: {term}, lang: {lang})")
         return []
     try:
@@ -156,7 +178,9 @@ def get_template_parser(template_name: str) -> Callable[[str, str, Template], Et
         "rfv-etym": default_func,
         "inflection of": default_func
     }
-    return parse_dict.get(template_name)
+    parse_dict["etymon"] = etymon
+    parse_dict["ety"] = etymon
+    return parse_dict.get(template_name) or parse_dict.get(template_name.rstrip("+"))
 
 
 def derived(term: str, lang: str, template: Template):
@@ -166,14 +190,14 @@ def derived(term: str, lang: str, template: Template):
     Params: (lang, source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 3:
+    if len(p) < 2:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.Derived.value,
         related_lang=str(p[1]),
-        related_term=str(p[2])
+        related_term=_src_term(p, 2, term)
     )
 
 
@@ -184,14 +208,14 @@ def borrowed(term: str, lang: str, template: Template):
     Params: (lang, source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 3:
+    if len(p) < 2:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.Borrowed.value,
         related_lang=str(p[1]),
-        related_term=str(p[2])
+        related_term=_src_term(p, 2, term)
     )
 
 
@@ -203,14 +227,14 @@ def learned_borrowing(term: str, lang: str, template: Template):
     Params: (lang, source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 3:
+    if len(p) < 2:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.LearnedBorrowing.value,
         related_lang=str(p[1]),
-        related_term=str(p[2])
+        related_term=_src_term(p, 2, term)
     )
 
 
@@ -222,14 +246,14 @@ def semi_learned_borrowing(term: str, lang: str, template: Template):
     Params: (lang, source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 3:
+    if len(p) < 2:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.SemiLearnedBorrowing.value,
         related_lang=str(p[1]),
-        related_term=str(p[2])
+        related_term=_src_term(p, 2, term)
     )
 
 
@@ -241,14 +265,14 @@ def unadapted_borrowing(term: str, lang: str, template: Template):
     Params: (lang, source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 3:
+    if len(p) < 2:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.UnadaptedBorrowing.value,
         related_lang=str(p[1]),
-        related_term=str(p[2])
+        related_term=_src_term(p, 2, term)
     )
 
 
@@ -260,14 +284,14 @@ def orthographic_borrowing(term: str, lang: str, template: Template):
     Params: (lang, source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 3:
+    if len(p) < 2:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.OrthographicBorrowing.value,
         related_lang=str(p[1]),
-        related_term=str(p[2])
+        related_term=_src_term(p, 2, term)
     )
 
 
@@ -278,14 +302,14 @@ def inherited(term: str, lang: str, template: Template):
     Params: (lang, source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 3:
+    if len(p) < 2:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.Inherited.value,
         related_lang=str(p[1]),
-        related_term=str(p[2])
+        related_term=_src_term(p, 2, term)
     )
 
 
@@ -428,7 +452,7 @@ def suffix(term: str, lang: str, template: Template):
     Params: (lang, root, suffix)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(str(p)) < 3:
+    if len(p) < 3:
         return []
     suf = Etymology(
         term=term,
@@ -498,14 +522,14 @@ def clipping(term: str, lang: str, template: Template):
     Params: (lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 2:
+    if len(p) < 1:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.Clipping.value,
         related_lang=str(p[0]),
-        related_term=str(p[1])
+        related_term=_src_term(p, 1, term)
     )
 
 
@@ -517,14 +541,14 @@ def abbreviation(term: str, lang: str, template: Template):
     Params: (lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 2:
+    if len(p) < 1:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.Abbreviation.value,
         related_lang=str(p[0]),
-        related_term=str(p[1])
+        related_term=_src_term(p, 1, term)
     )
 
 
@@ -535,14 +559,14 @@ def initialism(term: str, lang: str, template: Template):
     Params: (lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 2:
+    if len(p) < 1:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.Initialism.value,
         related_lang=str(p[0]),
-        related_term=str(p[1])
+        related_term=_src_term(p, 1, term)
     )
 
 
@@ -556,14 +580,14 @@ def back_form(term: str, lang: str, template: Template):
     Params: (lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 2:
+    if len(p) < 1:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.BackForm.value,
         related_lang=str(p[0]),
-        related_term=str(p[1])
+        related_term=_src_term(p, 1, term)
     )
 
 
@@ -613,14 +637,14 @@ def calque(term: str, lang: str, template: Template):
     Params: (lang, source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 3:
+    if len(p) < 2:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.Calque.value,
         related_lang=str(p[1]),
-        related_term=str(p[2])
+        related_term=_src_term(p, 2, term)
     )
 
 
@@ -632,14 +656,14 @@ def semantic_loan(term: str, lang: str, template: Template):
     Params: (lang, source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 3:
+    if len(p) < 2:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.SemanticLoan.value,
         related_lang=str(p[1]),
-        related_term=str(p[2])
+        related_term=_src_term(p, 2, term)
     )
 
 
@@ -650,14 +674,14 @@ def named_after(term: str, lang: str, template: Template):
     Params: (lang, person's name)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 2:
+    if len(p) < 1:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.NamedAfter.value,
         related_lang=str(p[0]),
-        related_term=str(p[1])
+        related_term=_src_term(p, 1, term)
     )
 
 
@@ -672,14 +696,14 @@ def phono_semantic_matching(term: str, lang: str, template: Template):
     Params: (lang, source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 3:
+    if len(p) < 2:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.PhonoSemanticMatching.value,
         related_lang=str(p[1]),
-        related_term=str(p[2])
+        related_term=_src_term(p, 2, term)
     )
 
 
@@ -690,14 +714,14 @@ def mention(term: str, lang: str, template: Template):
     Params: (source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 2:
+    if len(p) < 1:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.Mention.value,
         related_lang=str(p[0]),
-        related_term=str(p[1])
+        related_term=_src_term(p, 1, term)
     )
 
 
@@ -710,14 +734,14 @@ def cognate(term: str, lang: str, template: Template):
     Params: (source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 2:
+    if len(p) < 1:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.Cognate.value,
         related_lang=str(p[0]),
-        related_term=str(p[1])
+        related_term=_src_term(p, 1, term)
     )
 
 
@@ -729,15 +753,149 @@ def non_cognate(term: str, lang: str, template: Template):
     Params: (source lang, source word)
     """
     p = [param for param in template.params if not param.showkey]
-    if len(p) < 2:
+    if len(p) < 1:
         return []
     return Etymology(
         term=term,
         lang=lang,
         reltype=RelType.Mention.value,
         related_lang=str(p[0]),
-        related_term=str(p[1])
+        related_term=_src_term(p, 1, term)
     )
+
+
+ETYMON_KEYWORD_RELTYPE = {
+    "inh": RelType.Inherited.value,
+    "inherited": RelType.Inherited.value,
+    "der": RelType.Derived.value,
+    "derived": RelType.Derived.value,
+    "from": RelType.Derived.value,
+    "uder": RelType.Derived.value,
+    "bor": RelType.Borrowed.value,
+    "borrowed": RelType.Borrowed.value,
+    "lbor": RelType.LearnedBorrowing.value,
+    "obor": RelType.OrthographicBorrowing.value,
+    "slbor": RelType.SemiLearnedBorrowing.value,
+    "slb": RelType.SemiLearnedBorrowing.value,
+    "ubor": RelType.UnadaptedBorrowing.value,
+    "calque": RelType.Calque.value,
+    "cal": RelType.Calque.value,
+    "clq": RelType.Calque.value,
+    "partial calque": RelType.Calque.value,
+    "pcal": RelType.Calque.value,
+    "semantic loan": RelType.SemanticLoan.value,
+    "sl": RelType.SemanticLoan.value,
+    "psm": RelType.PhonoSemanticMatching.value,
+    "phono-semantic matching": RelType.PhonoSemanticMatching.value,
+    "influence": RelType.Derived.value,
+    "af": RelType.Affix.value,
+    "affix": RelType.Affix.value,
+    "afeq": RelType.Affix.value,
+    "blend": RelType.Blend.value,
+    "univerbation": RelType.Derived.value,
+    "univ": RelType.Derived.value,
+    "vrd-af": RelType.Derived.value,
+    "sa-af": RelType.Derived.value,
+    "clipping": RelType.Clipping.value,
+    "clip": RelType.Clipping.value,
+    "ellipsis": RelType.Derived.value,
+    "ellip": RelType.Derived.value,
+    "back-formation": RelType.BackForm.value,
+    "bf": RelType.BackForm.value,
+    "nominalization": RelType.Derived.value,
+    "nom": RelType.Derived.value,
+    "transliteration": RelType.Derived.value,
+    "translit": RelType.Derived.value,
+    "vrd": RelType.Derived.value,
+    "apheretic": RelType.Derived.value,
+    "apheresis": RelType.Derived.value,
+    "aphetic": RelType.Derived.value,
+    "denominal": RelType.Derived.value,
+    "denom": RelType.Derived.value,
+    "deverbal": RelType.Derived.value,
+    "reduplication": RelType.Derived.value,
+    "redup": RelType.Derived.value,
+    "abbreviation": RelType.Abbreviation.value,
+    "abbr": RelType.Abbreviation.value,
+    "abbrev": RelType.Abbreviation.value,
+    "syllabic abbreviation": RelType.Abbreviation.value,
+    "sylabbr": RelType.Abbreviation.value,
+    "sylabbrev": RelType.Abbreviation.value,
+    "acronym": RelType.Derived.value,
+    "acro": RelType.Derived.value,
+    "initialism": RelType.Initialism.value,
+    "init": RelType.Initialism.value,
+    "metathesis": RelType.Derived.value,
+    "meta": RelType.Derived.value,
+    "root": RelType.Root.value,
+}
+
+_LANG_PREFIX_RE = re.compile(r"^([a-zA-Z][a-zA-Z0-9._-]*):(.*)$")
+
+
+def _keyword_base(param: str) -> str:
+    s = param.strip()
+    if s.startswith(":"):
+        s = s[1:]
+    if "<" in s:
+        s = s.split("<", 1)[0]
+    return s.strip()
+
+
+def _parse_etymon_param(param: str, entry_lang_code: str):
+    base = param.split("<", 1)[0].strip() if "<" in param else param.strip()
+    if base in ("", "+", "-"):
+        return None
+    m = _LANG_PREFIX_RE.match(base)
+    if m and m.group(1) in lang_dict():
+        related_lang = m.group(1)
+        related_term = m.group(2).strip()
+    else:
+        related_lang = entry_lang_code
+        related_term = base
+    if not related_term or related_term in ("+", "-"):
+        return None
+    return related_lang, related_term
+
+
+def etymon(term: str, lang: str, template: Template):
+    """
+    Parses the {{etymon}} template (also invoked as {{ety}}), the modern unified
+    etymology template. Positional params are the entry language code followed by
+    alternating keyword (":inh", ":der", ":bor", ":af", ...) and etymon specs of
+    the form `[langcode:]term<modifiers>`.
+
+    Emits one Etymology row per etymon. Immediate etymons are sufficient since full
+    chains are reconstructed across pages.
+    """
+    p = _positional(template)
+    if not p:
+        return []
+    entry_lang_code = str(p[0]).strip()
+    etys = []
+    current_reltype = RelType.Derived.value
+    position = 0
+    for param in p[1:]:
+        text = str(param).strip()
+        if text.startswith(":"):
+            base = _keyword_base(text)
+            current_reltype = ETYMON_KEYWORD_RELTYPE.get(base, RelType.Derived.value)
+            position = 0
+            continue
+        parsed = _parse_etymon_param(text, entry_lang_code)
+        if not parsed:
+            continue
+        related_lang, related_term = parsed
+        etys.append(Etymology(
+            term=term,
+            lang=lang,
+            reltype=current_reltype,
+            related_lang=related_lang,
+            related_term=related_term,
+            position=position,
+        ))
+        position += 1
+    return etys
 
 
 def derived_parsed(term: str, lang: str, template: Template):
