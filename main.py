@@ -102,13 +102,15 @@ def write_all():
 def stream_terms() -> Generator[Tuple[str, str], None, None]:
     with bz2.open(DOWNLOAD_PATH, "rb") as f_in:
         for event, elem in etree.iterparse(f_in, huge_tree=True):
-            if elem.tag == tag("text"):
-                page = elem.getparent().getparent()
-                ns = page.find(tag("ns"))
-                if ns is not None and ns.text == "0":
-                    term = elem.getparent().getparent().find(tag("title")).text
-                    yield term, elem.text
-                page.clear()
+            if not isinstance(elem.tag, str) or not elem.tag.endswith("text"):
+                continue
+            page = elem.getparent().getparent()
+            ns = page.find("{*}ns")
+            if ns is not None and ns.text == "0":
+                title = page.find("{*}title")
+                if title is not None and title.text is not None:
+                    yield title.text, elem.text
+            page.clear()
 
 
 def parse_wikitext(unparsed_data: Tuple[str, str]) -> List[Etymology]:
