@@ -212,6 +212,26 @@ def get_template_parser(template_name: str) -> Callable[[str, str, Template], Et
         "ko-etym-Sino": partial(_fixed_lang, code="zh", reltype=RelType.Derived.value),
         "ko-etym-native": partial(_fixed_lang, code="ko", reltype=RelType.Derived.value),
         "vi-etym-sino": partial(_fixed_lang, code="zh", reltype=RelType.Derived.value),
+        # Additional modern aliases
+        "from": derived,
+        "bf": back_form,
+        "partial calque": calque,
+        "pcal": calque,
+        "ellipsis": derived_simple,
+        "ellip": derived_simple,
+        "translit": derived,
+        "transliteration": derived,
+        "univ": derived_components,
+        "pseudo-loan": derived_simple,
+        "infix": derived_simple,
+        # Language-fixed affix/root templates
+        "it-verb-obj": partial(_fixed_lang, code="it", reltype=RelType.Compound.value),
+        "ar-root": partial(_fixed_lang, code="ar", reltype=RelType.Root.value),
+        "aii-root": partial(_fixed_lang, code="aii", reltype=RelType.Root.value),
+        "syc-root": partial(_fixed_lang, code="syc", reltype=RelType.Root.value),
+        "sa-root": partial(_fixed_lang, code="sa", reltype=RelType.Root.value),
+        "ar-rootbox": partial(_fixed_lang, code="ar", reltype=RelType.Root.value),
+        "he-rootbox": partial(_fixed_lang, code="he", reltype=RelType.Root.value),
     }
     parse_dict["etymon"] = etymon
     parse_dict["ety"] = etymon
