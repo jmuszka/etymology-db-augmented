@@ -1,4 +1,5 @@
 import csv
+import unicodedata
 import uuid, base64
 from dataclasses import dataclass
 from functools import lru_cache
@@ -73,3 +74,48 @@ def lang_dict() -> Dict[str, str]:
         reader = csv.reader(f_in)
         next(reader)
         return {row[0]: row[1] for row in reader}
+
+
+def _fold(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+
+
+@lru_cache(maxsize=1)
+def _lang_names() -> frozenset:
+    return frozenset(lang_dict().values())
+
+
+@lru_cache(maxsize=1)
+def _folded_lang_map() -> Dict[str, str]:
+    return {_fold(name): name for name in lang_dict().values()}
+
+
+# 2026 section-title -> 2023 name, for languages renamed on Wiktionary since the
+# 2023 release. Merge/split cases (information lost) are intentionally excluded.
+RENAME_MAP = {
+    "Central Bikol": "Bikol Central",
+    "Venetan": "Venetian",
+    "Romansh": "Romansch",
+    "Louisiana Creole": "Louisiana Creole French",
+    "Old Galician-Portuguese": "Old Portuguese",
+    "Odia": "Oriya",
+    "Carpathian Rusyn": "Rusyn",
+    "West Circassian": "Adyghe",
+    "East Circassian": "Kabardian",
+    "Palula": "Phalura",
+    "Ye'kwana": "Maquiritari",
+    "Yaghnobi": "Yagnobi",
+}
+
+
+def normalize_lang(title: str) -> str:
+    t = title.strip()
+    if t in _lang_names():
+        return t
+    if t in RENAME_MAP:
+        return RENAME_MAP[t]
+    folded = _folded_lang_map()
+    f = _fold(t)
+    if f in folded:
+        return folded[f]
+    return t

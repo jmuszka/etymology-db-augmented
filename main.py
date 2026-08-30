@@ -18,7 +18,7 @@ from mwparserfromhell.nodes.text import Text
 from mwparserfromhell.nodes.wikilink import Wikilink
 from mwparserfromhell.wikicode import Wikicode
 
-from elements import Etymology
+from elements import Etymology, normalize_lang
 from templates import parse_template
 import templates as templates_mod
 
@@ -118,7 +118,7 @@ def parse_wikitext(unparsed_data: Tuple[str, str]) -> List[Etymology]:
     wikitext = mwp.parse(unparsed_wikitext)
     parsed_etys = []
     for language_section in wikitext.get_sections(levels=[2]):
-        lang = str(language_section.nodes[0].title)
+        lang = normalize_lang(str(language_section.nodes[0].title))
         etymologies = language_section.get_sections(matches="Etymology", flat=True)
         for e in etymologies:
             clean_wikicode(e)
