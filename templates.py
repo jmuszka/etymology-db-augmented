@@ -232,6 +232,18 @@ def get_template_parser(template_name: str) -> Callable[[str, str, Template], Et
         "sa-root": partial(_fixed_lang, code="sa", reltype=RelType.Root.value),
         "ar-rootbox": partial(_fixed_lang, code="ar", reltype=RelType.Root.value),
         "he-rootbox": partial(_fixed_lang, code="he", reltype=RelType.Root.value),
+        "ar-verbal noun": partial(_fixed_lang, code="ar", reltype=RelType.Derived.value),
+        "ar-active participle": partial(_fixed_lang, code="ar", reltype=RelType.Derived.value),
+        "ar-passive participle": partial(_fixed_lang, code="ar", reltype=RelType.Derived.value),
+        "es-verb-obj": partial(_fixed_lang, code="es", reltype=RelType.Compound.value),
+        "km-affix": partial(_fixed_lang, code="km", reltype=RelType.Affix.value),
+        "rendaku2": partial(_fixed_lang, code="ja", reltype=RelType.Derived.value),
+        "zh-etym-short": partial(_fixed_lang, code="zh", reltype=RelType.Derived.value),
+        "contraction": derived_simple,
+        "piecewise doublet": doublet,
+        "io-bor": borrowed_simple,
+        "inc-ext": derived,
+        "PIE word": partial(_fixed_lang, code="ine-pro", reltype=RelType.Root.value),
     }
     parse_dict["etymon"] = etymon
     parse_dict["ety"] = etymon
@@ -966,6 +978,25 @@ def derived_simple(term: str, lang: str, template: Template):
         term=term,
         lang=lang,
         reltype=RelType.Derived.value,
+        related_lang=str(p[0]),
+        related_term=_src_term(p, 1, term)
+    )
+
+
+def borrowed_simple(term: str, lang: str, template: Template):
+    """
+    Language-fixed borrowing templates such as {{io-bor}} whose params are
+    (source lang, source word) with the entry language fixed by the template.
+
+    Params: (source lang, source word)
+    """
+    p = _positional(template)
+    if len(p) < 1:
+        return []
+    return Etymology(
+        term=term,
+        lang=lang,
+        reltype=RelType.Borrowed.value,
         related_lang=str(p[0]),
         related_term=_src_term(p, 1, term)
     )
