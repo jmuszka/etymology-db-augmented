@@ -125,11 +125,21 @@ def main():
         n_errors = text.count("Error while parsing")
         n_index = text.count("IndexError")
         n_type = text.count("TypeError")
-        print(f"[6] log: 'Error while parsing'={n_errors}, IndexError={n_index}, TypeError={n_type}")
+        print(f"[7] log: 'Error while parsing'={n_errors}, IndexError={n_index}, TypeError={n_type}")
         if n_errors > 100 or n_index > 100 or n_type > 100:
             failures.append(f"too many parsing errors in log (errors={n_errors}, IndexError={n_index}, TypeError={n_type})")
     else:
-        print("[6] log file not found; skipping exception check")
+        print("[7] log file not found; skipping exception check")
+
+    # 8. IPA spot-checks
+    print("[8] IPA spot-checks")
+    ipa_checks = [("apple", "English", "ˈæpəl"), ("Apfel", "German", "ˈapfəl"), ("pomme", "French", "pɔm")]
+    for term, lang, expected in ipa_checks:
+        got = new.filter((pl.col("term") == term) & (pl.col("lang") == lang))["ipa"].drop_nulls().unique().to_list()
+        ok = expected in got
+        print(f"    {term} ({lang}) ipa={expected}: {'OK' if ok else 'MISSING (got %s)' % got}")
+        if not ok:
+            failures.append(f"ipa missing for {term} ({lang})")
 
     print()
     if failures:
