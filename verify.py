@@ -82,7 +82,43 @@ def main():
         if not ok:
             failures.append(f"apple missing inherited_from {related_lang} {related_term}")
 
-    # 6. no unhandled exception spam in the log
+    # 6. full reconstructed chain: apple -> ... -> PIE *h2ebol via reconstruction pages
+    print("[6] reconstructed chain (apple -> ... -> Proto-Indo-European)")
+    chain = [
+        ("apple", "English", "Middle English", "appel"),
+        ("apple", "English", "Old English", "æppel"),
+        ("apple", "English", "Proto-West Germanic", "*applu"),
+        ("*applu", "Proto-West Germanic", "Proto-Germanic", "*aplaz"),
+        ("*aplaz", "Proto-Germanic", "Proto-Indo-European", "*h₂ébōl"),
+    ]
+    tid = {}
+    for term, lang, rel_lang, rel_term in chain:
+        edge = new.filter(
+            (pl.col("term") == term) & (pl.col("lang") == lang)
+            & (pl.col("reltype") == "inherited_from")
+            & (pl.col("related_lang") == rel_lang) & (pl.col("related_term") == rel_term)
+        )
+        ok = edge.shape[0] > 0
+        print(f"    {term} -> inherited_from {rel_lang} {rel_term}: {'OK' if ok else 'MISSING'}")
+        if not ok:
+            failures.append(f"chain edge missing: {term} -> {rel_lang} {rel_term}")
+        if edge.shape[0]:
+            tid[term] = edge["related_term_id"].unique().to_list()[0]
+
+    # verify cross-page linking: each edge's related_term_id equals the next term's term_id
+    for src, (dst, dst_lang) in [
+        ("apple", ("*applu", "Proto-West Germanic")),
+        ("*applu", ("*aplaz", "Proto-Germanic")),
+        ("*aplaz", ("*h₂ébōl", "Proto-Indo-European")),
+    ]:
+        dst_rows = new.filter((pl.col("term") == dst) & (pl.col("lang") == dst_lang))
+        dst_tid = dst_rows["term_id"].unique().to_list()
+        linked = dst_tid and tid.get(src) in dst_tid
+        print(f"    link {src} -> {dst}: {'OK' if linked else 'BROKEN'}")
+        if not linked:
+            failures.append(f"broken cross-page link: {src} -> {dst}")
+
+    # 7. no unhandled exception spam in the log
     log_path = Path(args.log)
     if log_path.exists():
         text = log_path.read_text(errors="ignore")
