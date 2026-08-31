@@ -6,6 +6,7 @@ import re
 from multiprocessing import Manager, Pool, freeze_support
 from multiprocessing.util import Finalize
 from datetime import datetime, timedelta
+from dataclasses import replace
 from pathlib import Path
 from typing import Generator, List, Tuple
 
@@ -124,19 +125,42 @@ def stream_terms() -> Generator[Tuple[str, str], None, None]:
             page.clear()
 
 
+def extract_default_ipa(language_section: Wikicode) -> str:
+    """
+    Returns the default (broad/standard) IPA for a language section by taking the
+    first pronunciation of the first {{IPA}} template in the Pronunciation subsection.
+    """
+    for psec in language_section.get_sections(matches="Pronunciation", flat=True):
+        for tmpl in psec.ifilter_templates(recursive=False):
+            if str(tmpl.name).strip() == "IPA":
+                pos = [str(p.value).strip() for p in tmpl.params if str(p.name).strip().isdigit()]
+                prons = pos[1:]
+                if prons:
+                    ipa = prons[0].strip()
+                    if len(ipa) >= 2 and ipa[0] in "/[" and ipa[-1] in "/]":
+                        ipa = ipa[1:-1]
+                    return ipa
+    return None
+
+
 def parse_wikitext(unparsed_data: Tuple[str, str]) -> List[Etymology]:
     term, unparsed_wikitext = unparsed_data
     wikitext = mwp.parse(unparsed_wikitext)
     parsed_etys = []
     for language_section in wikitext.get_sections(levels=[2]):
         lang = normalize_lang(str(language_section.nodes[0].title))
+        ipa = extract_default_ipa(language_section)
+        section_etys = []
         etymologies = language_section.get_sections(matches="Etymology", flat=True)
         for e in etymologies:
             clean_wikicode(e)
             for n in e.ifilter_templates(recursive=False):
                 name = str(n.name)
                 parsed = parse_template(name, term, lang, n)
-                parsed_etys.extend([e for e in parsed if e.is_valid()])
+                section_etys.extend([x for x in parsed if x.is_valid()])
+        if ipa:
+            section_etys = [replace(x, ipa=ipa) for x in section_etys]
+        parsed_etys.extend(section_etys)
     return [e for e in parsed_etys if e.is_valid()]
 
 

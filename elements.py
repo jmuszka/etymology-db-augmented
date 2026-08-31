@@ -20,12 +20,13 @@ class Etymology:
     group_tag: str = None
     parent_tag: str = None
     parent_position: int = None
+    ipa: Optional[str] = None
 
     @classmethod
     def with_parent(cls, child: "Etymology", parent: "Etymology", position: int = 0):
         return cls(lang=child.lang, term=child.term, reltype=child.reltype, related_lang=child.related_lang,
                    related_term=child.related_term, position=child.position, group_tag=child.group_tag,
-                   parent_tag=parent.group_tag, parent_position=position)
+                   parent_tag=parent.group_tag, parent_position=position, ipa=child.ipa)
 
     @staticmethod
     def make_uuid(*terms):
@@ -58,13 +59,13 @@ class Etymology:
     @staticmethod
     def header() -> Tuple[str, ...]:
         h = ("term_id", "lang", "term", "reltype", "related_term_id", "related_lang",
-             "related_term", "position", "group_tag", "parent_tag", "parent_position")
+             "related_term", "position", "group_tag", "parent_tag", "parent_position", "ipa")
         return h
 
     def to_row(self) -> Tuple[str, str, str, str, Optional[str], Optional[str], Optional[str], int, Optional[str],
-                              Optional[str], Optional[int]]:
+                              Optional[str], Optional[int], Optional[str]]:
         row = (self.term_id, self.lang, self.term, self.reltype, self.related_term_id, self.related_lang_full,
-               self.related_term, self.position, self.group_tag, self.parent_tag, self.parent_position)
+               self.related_term, self.position, self.group_tag, self.parent_tag, self.parent_position, self.ipa)
         return row
 
 
