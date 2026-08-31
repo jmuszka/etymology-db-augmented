@@ -106,10 +106,21 @@ def stream_terms() -> Generator[Tuple[str, str], None, None]:
                 continue
             page = elem.getparent().getparent()
             ns = page.find("{*}ns")
-            if ns is not None and ns.text == "0":
-                title = page.find("{*}title")
-                if title is not None and title.text is not None:
-                    yield title.text, elem.text
+            if ns is None or ns.text not in ("0", "118"):
+                page.clear()
+                continue
+            title = page.find("{*}title")
+            if title is None or title.text is None:
+                page.clear()
+                continue
+            if ns.text == "0":
+                yield title.text, elem.text
+            else:
+                # Reconstruction namespace (118): title is "Reconstruction:<Lang>/<term>".
+                # The reconstructed term is the page name prefixed with the conventional
+                # asterisk, e.g. "Reconstruction:Proto-West_Germanic/applu" -> "*applu".
+                name = title.text.rsplit("/", 1)[-1]
+                yield "*" + name, elem.text
             page.clear()
 
 
