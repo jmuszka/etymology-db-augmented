@@ -125,39 +125,82 @@ def stream_terms() -> Generator[Tuple[str, str], None, None]:
             page.clear()
 
 
-def extract_default_ipa(language_section: Wikicode) -> str:
+HEADING_RE = re.compile(r"^(={2,6})[ \t]*(.*?)[ \t]*\1[ \t]*$", re.MULTILINE)
+
+
+def _split_headings(raw: str) -> List[Tuple[int, str, int, int]]:
     """
-    Returns the default (broad/standard) IPA for a language section by taking the
-    first pronunciation of the first {{IPA}} template in the Pronunciation subsection.
+    Split raw wikitext into a flat list of (level, title, heading_start, content_start)
+    tuples in document order. Robust to the malformed templates that confuse
+    mwparserfromhell's own section detection.
     """
-    for psec in language_section.get_sections(matches="Pronunciation", flat=True):
-        for tmpl in psec.ifilter_templates(recursive=False):
-            if str(tmpl.name).strip() == "IPA":
-                pos = [str(p.value).strip() for p in tmpl.params if str(p.name).strip().isdigit()]
-                prons = pos[1:]
-                if prons:
-                    ipa = prons[0].strip()
-                    if len(ipa) >= 2 and ipa[0] in "/[" and ipa[-1] in "/]":
-                        ipa = ipa[1:-1]
-                    return ipa
+    return [
+        (len(m.group(1)), m.group(2).strip(), m.start(), m.end())
+        for m in HEADING_RE.finditer(raw)
+    ]
+
+
+def extract_default_ipa(pronunciation_text: str) -> str:
+    """
+    Returns the default (broad/standard) IPA by taking the first pronunciation of
+    the first {{IPA}} template found in the given Pronunciation-section text.
+    """
+    try:
+        psec = mwp.parse(pronunciation_text)
+    except Exception:
+        return None
+    for tmpl in psec.ifilter_templates(recursive=False):
+        if str(tmpl.name).strip() == "IPA":
+            pos = [str(p.value).strip() for p in tmpl.params if str(p.name).strip().isdigit()]
+            prons = pos[1:]
+            if prons:
+                ipa = prons[0].strip()
+                if len(ipa) >= 2 and ipa[0] in "/[" and ipa[-1] in "/]":
+                    ipa = ipa[1:-1]
+                return ipa
     return None
+
+
+def parse_etymology_text(content: str, term: str, lang: str) -> List[Etymology]:
+    try:
+        e = mwp.parse(content)
+    except Exception:
+        return []
+    clean_wikicode(e)
+    section_etys = []
+    for n in e.ifilter_templates(recursive=False):
+        name = str(n.name)
+        parsed = parse_template(name, term, lang, n)
+        section_etys.extend([x for x in parsed if x.is_valid()])
+    return section_etys
 
 
 def parse_wikitext(unparsed_data: Tuple[str, str]) -> List[Etymology]:
     term, unparsed_wikitext = unparsed_data
-    wikitext = mwp.parse(unparsed_wikitext)
+    headings = _split_headings(unparsed_wikitext)
     parsed_etys = []
-    for language_section in wikitext.get_sections(levels=[2]):
-        lang = normalize_lang(str(language_section.nodes[0].title))
-        ipa = extract_default_ipa(language_section)
+    for i, (level, title, _start, content_start) in enumerate(headings):
+        if level != 2:
+            continue
+        lang = normalize_lang(title)
+        span_end = len(unparsed_wikitext)
+        for j in range(i + 1, len(headings)):
+            if headings[j][0] == 2:
+                span_end = headings[j][2]
+                break
+        ipa = None
         section_etys = []
-        etymologies = language_section.get_sections(matches="Etymology", flat=True)
-        for e in etymologies:
-            clean_wikicode(e)
-            for n in e.ifilter_templates(recursive=False):
-                name = str(n.name)
-                parsed = parse_template(name, term, lang, n)
-                section_etys.extend([x for x in parsed if x.is_valid()])
+        for j in range(i + 1, len(headings)):
+            if headings[j][2] >= span_end:
+                break
+            sub_title = headings[j][1]
+            sub_content = unparsed_wikitext[headings[j][3]:(
+                headings[j + 1][2] if j + 1 < len(headings) else span_end)]
+            if "pronunciation" in sub_title.lower():
+                if ipa is None:
+                    ipa = extract_default_ipa(sub_content)
+            elif "etymology" in sub_title.lower():
+                section_etys.extend(parse_etymology_text(sub_content, term, lang))
         if ipa:
             section_etys = [replace(x, ipa=ipa) for x in section_etys]
         parsed_etys.extend(section_etys)
