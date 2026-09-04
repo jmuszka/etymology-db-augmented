@@ -1,5 +1,6 @@
 import logging
 import re
+from dataclasses import replace
 from functools import partial
 from multiprocessing import Manager
 from enum import Enum
@@ -29,7 +30,7 @@ def _positional(template: Template) -> List:
     for param in template.params:
         name = str(param.name).strip()
         if name.isdigit():
-            positional.append((int(name), str(param.value)))
+            positional.append((int(name), str(param.value).strip()))
     positional.sort(key=lambda x: x[0])
     return [v for _, v in positional]
 
@@ -86,7 +87,26 @@ def parse_template(template_name: str, term: str, lang: str, template: Template)
         logging.warning(f"Error while parsing:\nTerm: {term}\nLanguage: {lang}\n"
                       f"Wikicode: {template}\n", exc_info=True)
         return []
-    return [result] if isinstance(result, Etymology) else result
+    etys = [result] if isinstance(result, Etymology) else result
+    return _expand_multi_lang(etys)
+
+
+def _expand_multi_lang(etys: List[Etymology]) -> List[Etymology]:
+    """
+    Split etymology rows whose related_lang contains a comma-separated list of
+    language codes (e.g. {{cog|fo,is|...}}) into one row per language.
+    """
+    out = []
+    for e in etys:
+        rl = e.related_lang
+        if rl and isinstance(rl, str) and "," in rl:
+            for code in rl.split(","):
+                code = code.strip()
+                if code:
+                    out.append(replace(e, related_lang=code))
+        else:
+            out.append(e)
+    return out
 
 
 def get_template_parser(template_name: str) -> Callable[[str, str, Template], Etymology]:
@@ -1002,22 +1022,79 @@ def borrowed_simple(term: str, lang: str, template: Template):
     )
 
 
+_SURF_KEYWORD_RELTYPE = {
+    "suf": RelType.Suffix.value,
+    "suffix": RelType.Suffix.value,
+    "pre": RelType.Prefix.value,
+    "prefix": RelType.Prefix.value,
+    "af": RelType.Affix.value,
+    "affix": RelType.Affix.value,
+    "com": RelType.Compound.value,
+    "compound": RelType.Compound.value,
+    "blend": RelType.Blend.value,
+    "clip": RelType.Clipping.value,
+    "clipping": RelType.Clipping.value,
+    "bf": RelType.BackForm.value,
+    "back-formation": RelType.BackForm.value,
+    "univ": RelType.Derived.value,
+    "univerbation": RelType.Derived.value,
+    "inh": RelType.Inherited.value,
+    "inherited": RelType.Inherited.value,
+}
+
+
+def _strip_surf_keyword(s: str) -> str:
+    s = str(s).strip()
+    if s.startswith("+"):
+        s = s[1:]
+    if "<" in s:
+        s = s.split("<", 1)[0]
+    return s.strip().lower()
+
+
 def derived_components(term: str, lang: str, template: Template):
     """
     Modern multi-component derivation templates such as {{surf}} and {{univerbation}}.
 
-    Params: (lang, component 1, component n...)
+    Params: ([+type], lang, component 1, component n...) where an optional leading
+    "+type" keyword (e.g. +suf, +pre, +af, +com, +univ) selects the relation kind.
     """
     p = _positional(template)
+    if not p:
+        return []
+    idx = 0
+    reltype = RelType.Derived.value
+    if str(p[0]).strip().startswith("+"):
+        kw = _strip_surf_keyword(p[0])
+        reltype = _SURF_KEYWORD_RELTYPE.get(kw, RelType.Derived.value)
+        idx = 1
+    if idx >= len(p):
+        return []
+    related_lang = str(p[idx])
+    comps = [str(c) for c in p[idx + 1:]]
+    if not comps:
+        return []
+    if reltype == RelType.Suffix.value and len(comps) >= 2:
+        root = Etymology(term=term, lang=lang, reltype=RelType.SuffixRoot.value,
+                         related_lang=related_lang, related_term=comps[0])
+        suf = Etymology(term=term, lang=lang, reltype=RelType.Suffix.value,
+                        related_lang=related_lang, related_term=comps[-1])
+        return [root, suf]
+    if reltype == RelType.Prefix.value and len(comps) >= 2:
+        pre = Etymology(term=term, lang=lang, reltype=RelType.Prefix.value,
+                        related_lang=related_lang, related_term=comps[0])
+        root = Etymology(term=term, lang=lang, reltype=RelType.PrefixRoot.value,
+                         related_lang=related_lang, related_term=comps[-1])
+        return [pre, root]
     etys = []
-    for i, c in enumerate(p[1:]):
+    for i, c in enumerate(comps):
         etys.append(
             Etymology(
                 term=term,
                 lang=lang,
-                reltype=RelType.Derived.value,
-                related_lang=str(p[0]),
-                related_term=str(c),
+                reltype=reltype,
+                related_lang=related_lang,
+                related_term=c,
                 position=i
             ))
     return etys
