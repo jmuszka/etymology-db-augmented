@@ -54,7 +54,14 @@ class Etymology:
 
     def is_valid(self) -> bool:
         # May include more conditions in the future
-        return self.related_term not in ("", "-")
+        rt = self.related_term
+        if rt is None:
+            return True
+        if rt in ("", "-"):
+            return False
+        # Drop placeholder terms that are only punctuation/whitespace (e.g. ","
+        # from empty template params).
+        return any(c.isalnum() for c in rt)
 
     @staticmethod
     def header() -> Tuple[str, ...]:
