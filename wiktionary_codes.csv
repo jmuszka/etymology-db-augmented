@@ -60,12 +60,12 @@ aad,Amal
 aae,Arbëresh Albanian
 aaf,Aranadan
 aag,Ambrak
-aah,Abu
+aah,Abu' Arapesh
 aai,Arifama-Miniafia
 aak,Ankave
 aal,Afade
 aan,Anambé
-aap,Arára (Pará)
+aap,Pará Arára
 aaq,Penobscot
 aas,Aasax
 aat,Arvanitika Albanian
@@ -79,7 +79,7 @@ aav-pkl,Pnar-Khasi-Lyngngam
 aav-pkl-pro,Proto-Pnar-Khasi-Lyngngam
 aav-pro,Proto-Austroasiatic
 aaw,Solong
-aax,Upper Mandobo
+aax,Mandobo Atas
 aaz,Amarasi
 ab,Abkhaz
 aba,Abé
@@ -130,7 +130,7 @@ acx,Omani Arabic
 acy,Cypriot Arabic
 acz,Acheron
 ada,Adangme
-adb,Atauran
+adb,Adabe
 add,Dzodinka
 add-dv,Addu Dhivehi
 ade,Adele
@@ -150,7 +150,7 @@ adt,Adnyamathanha
 adu,Aduge
 adw,Amondawa
 adx,Amdo Tibetan
-ady,West Circassian
+ady,Adyghe
 adz,Adzera
 ae,Avestan
 ae-old,Old Avestan
@@ -216,18 +216,18 @@ aha,Ahanta
 ahb,Axamb
 ahg,Qimant
 ahh,Aghu
-ahi,Tiagba
+ahi,Tiagbamrin Aizi
 ahk,Akha
 ahl,Igo
-ahm,Mobu
+ahm,Mobumrin Aizi
 ahn,Àhàn
 aho,Ahom
-ahp,Apro
+ahp,Aproumu Aizi
 ahr,Ahirani
 ahs,Ashe
 aht,Ahtna
 aia,Arosi
-aib,Äynu
+aib,Aynu
 aic,Ainbai
 aid,Alngith
 aie,Amara
@@ -250,8 +250,8 @@ ait,Arikem
 aiw,Aari
 aix,Aighon
 aiy,Ali
-aja,Aja (East Africa)
-ajg,Aja (West Africa)
+aja,Aja
+ajg,Adja
 aji,Ajië
 ajn,Andajin
 ajp,South Levantine Arabic
@@ -325,7 +325,7 @@ alv-ama,Amasi
 alv-bag,Baga
 alv-bak,Bak
 alv-bam,Bambukic
-alv-bgu,Bainouk Gubeeher
+alv-bgu,Baïnounk Gubëeher
 alv-bny,Banyum
 alv-bua,Bua
 alv-bua-pro,Proto-Bua
@@ -406,7 +406,7 @@ alv-wan,Wara-Natyoro
 alv-wjk,Waja-Kam
 alv-yek,Yekhee
 alv-yor,Yoruba
-alv-yor-pro,Proto-Yoruba
+alv-yor-pro,Proto-Yoruboid
 alv-yrd,Yoruboid
 alv-yrd-pro,Proto-Yoruboid
 alv-yun,Yungur
@@ -418,7 +418,7 @@ am,Amharic
 ama,Amanayé
 amb,Ambo
 amc,Amahuaca
-ame,Yanesha
+ame,Yanesha'
 amf,Hamer-Banna
 amg,Amurdag
 ami,Amis
@@ -431,7 +431,7 @@ amo,Amo
 amp,Alamblak
 amq,Amahai
 amr,Amarakaeri
-ams,Southern Amami Ōshima
+ams,Southern Amami-Oshima
 amt,Amto
 amu,Guerrero Amuzgo
 amv,Ambelau
@@ -457,7 +457,7 @@ ani,Andi
 anj,Anor
 ank,Goemai
 anl,Anu
-anm,Anāl
+anm,Anal
 ann,Obolo
 ano,Andoque
 anp,Angika
@@ -481,18 +481,18 @@ aog,Angoram
 aoi,Anindilyakwa
 aoj,Mufian
 aok,Arhö
-aol,Alorese
+aol,Alor
 aom,Ömie
 aon,Bumbita Arapesh
 aor,Aore
 aos,Taikat
 aot,Atong (India)
-aou,A
+aou,A'ou
 aox,Atorada
 aoz,Uab Meto
 apa,Apachean
 apa-pro,Proto-Apachean
-apb,Sa
+apb,Sa'a
 apc,North Levantine Arabic
 apc-ale,Aleppine North Levantine Arabic
 apc-dam,Damascene North Levantine Arabic
@@ -566,18 +566,18 @@ art-bsp,Black Speech
 art-com,Communicationssprache
 art-dtk,Dothraki
 art-elo,Eloi
-art-gld,Goa
+art-gld,Goa'uld
 art-lap,Lapine
 art-man,Mandalorian
 art-mun,Mundolinco
-art-nav,Naʼvi
+art-nav,Na'vi
 art-nox,Noxilo
 art-top,Toki Pona
 art-una,Unas
 art-vlh,High Valyrian
 aru,Arua
 arv,Arbore
-arw,Lokono
+arw,Arawak
 arx,Aruá
 ary,Moroccan Arabic
 arz,Egyptian Arabic
@@ -735,12 +735,12 @@ awd-kmp-pro,Proto-Kampa
 awd-kus,Kustenau
 awd-man,Manao
 awd-mar,Marawan
-awd-mpr,Maipure
+awd-mpr,Maypure
 awd-mrt,Mariaté
 awd-nwk,Nawiki
 awd-nwk-pro,Proto-Nawiki
 awd-pai,Paikoneka
-awd-pas,Pasé
+awd-pas,Passé
 awd-pro,Proto-Arawak
 awd-prw-pro,Proto-Paresi-Waura
 awd-she,Shebayo
@@ -765,13 +765,13 @@ awv,Jair Awyu
 aww,Awun
 awx,Awara
 awy,Edera Awyu
-axb,Abipón
+axb,Abipon
 axe,Ayerrerenge
-axg,Arára (Mato Grosso)
+axg,Mato Grosso Arára
 axk,Aka (Central Africa)
 axl,Lower Southern Aranda
 axm,Middle Armenian
-axx,Xârâgurè
+axx,Xaragure
 ay,Aymara
 aya,Awar
 ayb,Ayizo
@@ -821,7 +821,7 @@ azz,Highland Puebla Nahuatl
 ba,Bashkir
 baa,Babatana
 bab,Bainouk-Gunyuño
-bac,Baduy
+bac,Badui
 bad,Banda
 bad-cnt,Central Banda
 bae,Baré
@@ -859,7 +859,7 @@ bbf,Baibai
 bbg,Barama
 bbh,Bugan
 bbi,Barombi
-bbj,Ghomala
+bbj,Ghomala'
 bbk,Babanki
 bbl,Bats
 bbm,Babango
@@ -886,13 +886,13 @@ bch,Bariai
 bci,Baoule
 bcj,Bardi
 bck,Bunaba
-bcl,Central Bikol
+bcl,Bikol Central
 bcm,Banoni
 bcn,Bibaali
 bco,Kaluli
 bcp,Bali
 bcq,Bench
-bcr,Babine-Witsuwit
+bcr,Babine-Witsuwit'en
 bcs,Kohumono
 bct,Bendi
 bcu,Biliau
@@ -909,7 +909,7 @@ bdf,Biage
 bdg,Bonggi
 bdh,Tara Baka
 bdi,Burun
-bdj,Bai (South Sudan)
+bdj,Bai
 bdk,Budukh
 bdl,Indonesian Bajau
 bdm,Buduma
@@ -935,7 +935,7 @@ bee,Byangsi
 bef,Benabena
 beg,Belait
 beh,Biali
-bei,Bekati
+bei,Bekati'
 bej,Beja
 bek,Bebeli
 bem,Bemba
@@ -955,11 +955,11 @@ bew-kot,Betawi Kota
 bew-ora,Betawi Ora
 bew-udi,Betawi Udik
 bex,Jur Modo
-bey,Beli (New Guinea)
+bey,Akuwagel
 bez,Kibena
 bfa,Bari
 bfb,Pauri Bareli
-bfc,Panyi Bai
+bfc,Northern Bai
 bfd,Bafut
 bfe,Betaf
 bff,Bofi
@@ -1024,7 +1024,7 @@ bhm,Bathari
 bhn,Bohtan Neo-Aramaic
 bho,Bhojpuri
 bhp,Bima
-bhq,South Tukang Besi
+bhq,Tukang Besi South
 bhs,Buwal
 bht,Bhattiyali
 bhu,Bhunjia
@@ -1092,7 +1092,7 @@ bkk,Brokskat
 bkl,Berik
 bkm,Kom (Cameroon)
 bkn,Bukitan
-bko,Kwa
+bko,Kwa'
 bkp,Iboko
 bkq,Bakairí
 bkr,Bakumpai
@@ -1113,11 +1113,11 @@ blf,Buol
 blg,Balau
 blh,Kuwaa
 bli,Bolia
-blj,Bulungan
-blk,Pa
+blj,Bolongan
+blk,Pa'o Karen
 bll,Biloxi
-blm,Beli (South Sudan)
-bln,Southern Catanduanes Bikol
+blm,Beli
+bln,Southern Catanduanes Bicolano
 blo,Anii
 blp,Blablanga
 blq,Baluan-Pam
@@ -1316,7 +1316,7 @@ bow,Rema
 box,Buamu
 boy,Bodo (Central Africa)
 boz,Tiéyaxo Bozo
-bpa,Daakaka
+bpa,Dakaka
 bpd,Banda-Banda
 bpe,Bauni
 bpg,Bonggo
@@ -1348,7 +1348,7 @@ bqh,Baima
 bqi,Bakhtiari
 bqj,Bandial
 bqk,Banda-Mbrès
-bql,Karian
+bql,Bilakura
 bqm,Wumboko
 bqn,Bulgarian Sign Language
 bqo,Balo
@@ -1436,7 +1436,7 @@ btk,Batak
 btk-pro,Proto-Batak
 btm,Mandailing Batak
 btn,Ratagnon
-bto,Rinconada Bikol
+bto,Iriga Bicolano
 btp,Budibud
 btq,Batek
 btr,Baetora
@@ -1510,7 +1510,7 @@ bwl,Bwela
 bwm,Biwat
 bwn,Wunai Bunu
 bwo,Shinasha
-bwp,Lower Mandobo
+bwp,Mandobo Bawah
 bwq,Southern Bobo
 bwr,Bura
 bws,Bomboma
@@ -1543,7 +1543,7 @@ bxz,Binahari
 bya,Palawan Batak
 byb,Bikya
 byc,Ubaghara
-byd,Benyadu
+byd,Benyadu'
 bye,Pouye
 byf,Bete
 byg,Baygo
@@ -1590,7 +1590,7 @@ bzy,Obanliku
 bzz,Evant
 ca,Catalan
 ca-val,Valencian
-caa,Ch
+caa,Ch'orti'
 cab,Garifuna
 cac,Chuj
 cad,Caddo
@@ -1601,12 +1601,12 @@ cah,Cahuarano
 caj,Chané
 cak,Kaqchikel
 cal,Carolinian
-cam,Cèmuhî
+cam,Cemuhî
 can,Chambri
 cao,Chácobo
 cap,Chipaya
 caq,Car Nicobarese
-car,Kari
+car,Galibi Carib
 cas,Tsimané
 cau-abz,Abkhaz-Abaza
 cau-abz-pro,Proto-Abkhaz-Abaza
@@ -1636,7 +1636,7 @@ cau-vay,Vainakh
 cau-wsm,Western Samur
 cau-wts,West Tsezian
 cav,Cavineña
-caw,Kallawaya
+caw,Callawalla
 cax,Chiquitano
 cay,Cayuga
 caz,Canichana
@@ -1658,7 +1658,7 @@ cbk,Chavacano
 cbl,Bualkhaw Chin
 cbn,Nyah Kur
 cbo,Izora
-cbq,Tsucuba
+cbq,Shuba
 cbr,Cashibo-Cacataibo
 cbs,Cashinahua
 cbt,Chayahuita
@@ -1702,7 +1702,7 @@ cdi,Chodri
 cdj,Churahi
 cdm,Chepang
 cdn,Chaudangsi
-cdo,Eastern Min
+cdo,Min Dong
 cdr,Cinda-Regi-Tiyal
 cds,Chadian Sign Language
 cdy,Chadong
@@ -1736,7 +1736,7 @@ ch,Chamorro
 chb,Chibcha
 chc,Catawba
 chd,Highland Oaxaca Chontal
-chf,Chontal Maya
+chf,Tabasco Chontal
 chg,Chagatai
 chh,Chinook
 chi,Chimakuan
@@ -1744,7 +1744,7 @@ chi-pro,Proto-Chimakuan
 chj,Ojitlán Chinantec
 chk,Chuukese
 chl,Cahuilla
-chm,Mari
+chm,Eastern Mari
 chm-pro,Proto-Mari
 chn,Chinook Jargon
 cho,Choctaw
@@ -1766,7 +1766,7 @@ cik,Chitkuli Kinnauri
 cim,Cimbrian
 cin,Cinta Larga
 cip,Chiapanec
-cir,Tinrin
+cir,Tiri
 ciy,Chaima
 cja,Western Cham
 cje,Chru
@@ -1775,7 +1775,7 @@ cji,Chamalal
 cjk,Chokwe
 cjm,Eastern Cham
 cjn,Chenapian
-cjo,Pajonal Ashéninka
+cjo,Ashéninka Pajonal
 cjp,Cabécar
 cjs,Shor
 cjv,Chuave
@@ -1794,7 +1794,7 @@ cku,Koasati
 ckv,Kavalan
 ckx,Caka
 cky,Cakfem-Mushere
-ckz,Kaqchikel-K
+ckz,Cakchiquel-Quiché Mixed Language
 cla,Ron
 clc,Chilcotin
 cld,Chaldean Neo-Aramaic
@@ -1807,11 +1807,11 @@ cll,Chala
 clm,Klallam
 clo,Lowland Oaxaca Chontal
 cls,Classical Sanskrit
-clt,Lutuv
+clt,Lautu Chin
 clu,Caluyanun
 clw,Chulym
 cly,Eastern Highland Chatino
-cma,Mạ
+cma,Maa
 cmc,Chamic
 cmc-pro,Proto-Chamic
 cme,Cerma
@@ -1850,7 +1850,7 @@ cms,Messapic
 cmt,Camtho
 cna,Changthang
 cnb,Chinbon Chin
-cnc,Cốông
+cnc,Côông
 cnd-prk,Candali
 cng,Northern Qiang
 cnh,Lai
@@ -1903,7 +1903,7 @@ coy,Coyaima
 coz,Chochotec
 cpa,Palantla Chinantec
 cpb,Ucayali-Yurúa Ashéninka
-cpc,Apurucayali Ashéninka
+cpc,Ajyíninka Apurucayali
 cpe-mar,Maroon Spirit Language
 cpe-spp,Samoan Plantation Pidgin
 cpg,Cappadocian Greek
@@ -1912,14 +1912,14 @@ cpn,Cherepon
 cpo,Kpee
 cps,Capiznon
 cpu,Pichis Ashéninka
-cpx,Puxian Min
+cpx,Puxian
 cpy,South Ucayali Ashéninka
 cqd,Chuanqiandian Cluster Miao
 cr,Cree
 cra,Chara
-crb,Kalinago
+crb,Island Carib
 crc,Lonwolwol
-crd,Coeur d
+crd,Coeur d'Alene
 crf,Caramanta
 crg,Michif
 crh,Crimean Tatar
@@ -1943,10 +1943,10 @@ crp-rsn,Russenorsk
 crp-slb,Solombala English
 crp-spp,Samoan Plantation Pidgin
 crp-tpr,Taimyr Pidgin Russian
-crq,Iyo
+crq,Iyo'wujwa Chorote
 crr,Carolina Algonquian
 crs,Seychellois Creole
-crt,Iyojwa
+crt,Iyojwa'ja Chorote
 crv,Chaura
 crw,Chrau
 crx,Carrier
@@ -2008,7 +2008,7 @@ ctn,Chhintange
 cto,Emberá-Catío
 ctp,Western Highland Chatino
 ctp-san,San Juan Quiahije Chatino
-cts,Northern Catanduanes Bikol
+cts,Northern Catanduanes Bicolano
 ctt,Wayanad Chetti
 ctu,Chol
 ctz,Zacatepec Chatino
@@ -2066,7 +2066,7 @@ cyo,Cuyunon
 czh,Huizhou
 czk,Knaanic
 czn,Zenzontepec Chatino
-czo,Central Min
+czo,Min Zhong
 czt,Zotung Chin
 da,Danish
 daa,Dangaléat
@@ -2097,7 +2097,7 @@ dbe,Dabe
 dbf,Edopi
 dbg,Dogul Dom
 dbi,Doka
-dbj,Ida
+dbj,Ida'an
 dbl,Dyirbal
 dbm,Duguri
 dbn,Duriankere
@@ -2126,7 +2126,7 @@ ddw,Dawera-Daweloor
 de,German
 de-AT,Austrian German
 de-AT-vie,Viennese German
-de-CH,Switzerland German
+de-CH,Swiss High German
 de-bal,Baltic German
 de-ear,Early New High German
 dec,Dagik
@@ -2158,7 +2158,7 @@ dgn,Dagoman
 dgo,Hindi Dogri
 dgr,Dogrib
 dgs,Dogoso
-dgt,Ntra
+dgt,Ntra'ngith
 dgw,Daungwurrung
 dgx,Doghoro
 dgz,Daga
@@ -2295,7 +2295,7 @@ don,Doura
 doo,Dongo
 dop,Lukpa
 doq,Dominican Sign Language
-dor,Dori
+dor,Dori'o
 dos,Dogosé
 dot,Dass
 dov,Toka-Leya
@@ -2445,7 +2445,7 @@ egl,Emilian
 egl-old,Old Emilian
 ego,Eggon
 egx,Egyptian
-egx-dem,Demotic Egyptian
+egx-dem,Demotic
 egy,Egyptian
 egy-lat,Late Egyptian
 egy-mid,Middle Egyptian
@@ -2515,7 +2515,7 @@ en-US-CA,California English
 en-ZA,South African English
 en-aae,Australian Aboriginal English
 en-ear,Early Modern English
-en-geo,Geordie
+en-geo,Geordie English
 en-uls,Ulster English
 ena,Apali
 enb,Markweeta
@@ -2571,14 +2571,14 @@ es-lun,Lunfardo
 ese,Ese Ejja
 esh,Eshtehardi
 esi,North Alaskan Inupiatun
-esk,Northwest Alaskan Inupiatun
+esk,Northwest Alaska Inupiatun
 esl,Egyptian Sign Language
 esm,Esuma
 esn,Salvadoran Sign Language
 eso,Estonian Sign Language
 esq,Esselen
 ess,Central Siberian Yupik
-esu,Yup
+esu,Yup'ik
 esx,Eskimo-Aleut
 esx-esk,Eskimo
 esx-esk-pro,Proto-Eskimo
@@ -2624,7 +2624,7 @@ faf,Fagani
 fag,Finongan
 fah,Baissa Fali
 fai,Faiwol
-faj,Kursav
+faj,Faita
 fak,Fang (Beboid)
 fal,South Fali
 fam,Fam
@@ -2639,7 +2639,7 @@ fay-bsh,Bushehri
 fay-bur,Burenjani
 fay-dav,Davani
 fay-dsh,Dashtaki
-fay-eze,Emamzada Esmaili
+fay-eze,Emamzada Esma’ili
 fay-gav,Gavkoshaki
 fay-kar,Khargi
 fay-kho,Khollari
@@ -2652,7 +2652,7 @@ fay-sho,Old Shirazi
 fay-shr,Shirazi
 fay-sor,Sorkhi
 faz,Northwestern Fars
-fbl,West Miraya Bikol
+fbl,West Albay Bikol
 fcs,Quebec Sign Language
 fer,Feroge
 ff,Fula
@@ -2679,7 +2679,7 @@ fll,North Fali
 fln,Flinders Island
 flr,Fuliiru
 fly,Tsotsitaal
-fmp,Fe
+fmp,Fe'fe'
 fmu,Far Western Muria
 fng,Fanagalo
 fni,Fania
@@ -2694,7 +2694,7 @@ fpe,Pichinglis
 fqs,Fas
 fr,French
 fr-CA,Canadian French
-fr-CH,Swiss French
+fr-CH,Switzerland French
 fr-aca,Acadian French
 fr-lou,Louisiana French
 fr-mis,Missouri French
@@ -2746,7 +2746,7 @@ gaa,Ga
 gab,Gabri
 gac,Mixed Great Andamanese
 gad,Gaddang
-gae,Baniwa of Guainia
+gae,Warekena
 gaf,Gende
 gag,Gagauz
 gah,Alekano
@@ -2758,7 +2758,7 @@ gam,Kandawo
 gan,Gan
 gao,Gants
 gap,Gal
-gaq,Gata
+gaq,Gata'
 gar,Galeya
 gas,Adiwasi Garasia
 gat,Kenati
@@ -2782,7 +2782,7 @@ gbj,Bodo Gadaba
 gbk,Gaddi
 gbl,Gamit
 gbm,Garhwali
-gbn,Mo
+gbn,Mo'da
 gbo,Northern Grebo
 gbp,Gbaya-Bossangoa
 gbq,Gbaya-Bozoum
@@ -2843,7 +2843,7 @@ gev,Viya
 gew,Gera
 gex,Garre
 gey,Enya
-gez,Ge
+gez,Ge'ez
 gfk,Patpatar
 gft,Gafat
 gga,Gao
@@ -2876,7 +2876,7 @@ gig,Goaria
 gih,Githabul
 gii,Girirra
 gil,Gilbertese
-gim,Gimi (Papuan)
+gim,Gimi (Goroka)
 gin,Hinukh
 gio,Gelao
 gip,Gimi (Austronesian)
@@ -2896,7 +2896,7 @@ gjn,Gonja
 gjr,Gurindji Kriol
 gju,Gojri
 gka,Guya
-gkd,Magi
+gkd,Magɨ
 gke,Ndai
 gkm,Byzantine Greek
 gkn,Gokana
@@ -2914,7 +2914,7 @@ glu,Gula
 glw,Glavda
 gly,Gule
 gma,Gambera
-gmb,Gula
+gmb,Gula'alaa
 gmd,Mághdì
 gme,East Germanic
 gme-bur,Burgundian
@@ -2968,7 +2968,7 @@ gmw-zps,Zipser German
 gmx,Magoma
 gmy,Mycenaean Greek
 gmz,Mgbo
-gn,Guarani
+gn,Guaraní
 gn-cls,Classical Guarani
 gna,Kaansa
 gnb,Gangte
@@ -2978,7 +2978,7 @@ gne,Ganang
 gng,Ngangam
 gnh,Lere
 gni,Gooniyandi
-gnj,Ngen of Djonkro
+gnj,Ngen
 gnk,ǁGana
 gnl,Gangulu
 gnm,Ginuman
@@ -2987,7 +2987,7 @@ gnq,Gana
 gnr,Gureng Gureng
 gnt,Guntai
 gnu,Gnau
-gnw,Western Bolivian Guarani
+gnw,Western Bolivian Guaraní
 gnz,Ganzi
 goa,Guro
 gob,Playero
@@ -3010,19 +3010,19 @@ gos,Gronings
 got,Gothic
 gou,Gavar
 gov,Goo
-gow,Gorwaa
+gow,Gorowa
 gox,Gobu
 goy,Goundo
 goz,Gozarkhani
 gpa,Gupa-Abawa
 gpn,Taiap
-gqa,Ga
+gqa,Ga'anda
 gqi,Guiqiong
 gqn,Kinikinao
 gqr,Gor
 gqu,Qau
 gra,Rajput Garasia
-grb,Grebo proper
+grb,Grebo
 grc,Ancient Greek
 grc-aeo,Aeolic Greek
 grc-arc,Arcadian Greek
@@ -3086,13 +3086,13 @@ guc,Wayuu
 gud,Yocoboué Dida
 gue,Gurindji
 guf,Gupapuyngu
-gug,Paraguayan Guarani
+gug,Paraguayan Guaraní
 guh,Guahibo
-gui,Eastern Bolivian Guarani
+gui,Eastern Bolivian Guaraní
 guk,Gumuz
 gul,Gullah
 gum,Guambiano
-gun,Mbya Guarani
+gun,Mbyá Guaraní
 guo,Guayabero
 gup,Gunwinggu
 guq,Aché
@@ -3115,7 +3115,7 @@ gvm,Gurmana
 gvn,Kuku-Yalanji
 gvo,Gavião do Jiparaná
 gvp,Pará Gavião
-gvr,Gurung
+gvr,Western Gurung
 gvs,Gumawana
 gvy,Guyani
 gwa,Mbato
@@ -3125,7 +3125,7 @@ gwd,Gawwada
 gwe,Gweno
 gwf,Gowro
 gwg,Moo
-gwi,Gwich
+gwi,Gwich'in
 gwj,Gcwi
 gwm,Awngthim
 gwn,Gwandara
@@ -3172,7 +3172,7 @@ hak-hui,Huiyang Hakka
 hak-hui-MY,Malaysian Huiyang Hakka
 hak-mei,Meixian Hakka
 hak-six,Sixian Hakka
-hak-zha,Zhao
+hak-zha,Zhao'an Hakka
 hal,Halang
 ham,Hewa
 hao,Hakö
@@ -3195,7 +3195,7 @@ hdn,Northern Haida
 hds,Honduras Sign Language
 hdy,Hadiyya
 he,Hebrew
-he-IL,Israeli Hebrew
+he-IL,Modern Israeli Hebrew
 he-med,Medieval Hebrew
 he-mis,Mishnaic Hebrew
 hea,Northern Qiandong Miao
@@ -3250,11 +3250,11 @@ hmg,Southwestern Guiyang Hmong
 hmh,Southwestern Huishui Hmong
 hmi,Northern Huishui Hmong
 hmj,Ge
-hmk,Yemaek
+hmk,Maek
 hml,Luopohe Hmong
 hmm,Central Mashan Hmong
 hmn,Hmongic
-hmn-pro,Proto-Hmongic
+hmn-pro,Proto-Hmong
 hmp,Northern Mashan Hmong
 hmq,Eastern Qiandong Miao
 hmr,Hmar
@@ -3265,7 +3265,7 @@ hmv,Hmong Dô
 hmw,Western Mashan Hmong
 hmx,Hmong-Mien
 hmx-mie,Mienic
-hmx-mie-pro,Proto-Mienic
+hmx-mie-pro,Proto-Mien
 hmx-pro,Proto-Hmong-Mien
 hmy,Southern Guiyang Hmong
 hmz,Hmong Shua
@@ -3282,13 +3282,13 @@ hns,Caribbean Hindustani
 hnu,Hung
 ho,Hiri Motu
 hoa,Hoava
-hob,Mari (Austronesian)
+hob,Austronesian Mari
 hoc,Ho
 hod,Holma
 hoe,Horom
 hoh,Hobyót
 hoi,Holikachuk
-hoj,Hadoti
+hoj,Hadothi
 hok,Hokan
 hol,Holu
 hom,Homa
@@ -3302,10 +3302,10 @@ how,Honi
 hoy,Holiya
 hoz,Hozo
 hpo,Hpon
-hps,Hawai
+hps,Hawai'i Pidgin Sign Language
 hra,Hrangkhol
 hrc,Niwer Mil
-hre,Hrê
+hre,Hre
 hrk,Haruku
 hrm,Horned Miao
 hro,Haroi
@@ -3387,7 +3387,7 @@ iby,Ibani
 ica,Ede Ica
 ich,Etkywan
 icl,Icelandic Sign Language
-icr,San Andres Creole English
+icr,Islander Creole English
 id,Indonesian
 ida,Idakho-Isukha-Tiriki
 idb,Indo-Portuguese
@@ -3421,7 +3421,7 @@ igw,Igwe
 ihb,Pidgin Iha
 ihi,Ihievbe
 ihp,Iha
-ii,Nuosu
+ii,Sichuan Yi
 iir,Indo-Iranian
 iir-nur,Nuristani
 iir-nur-pro,Proto-Nuristani
@@ -3455,7 +3455,7 @@ ilk,Ilongot
 ill,Iranun
 ilo,Ilocano
 ils,International Sign
-ilu,Ili
+ilu,Ili'uun
 ilv,Ilue
 ima,Mala Malasar
 imi,Anamgura
@@ -3512,7 +3512,7 @@ inc-mgd,Magadhi Prakrit
 inc-mgu,Middle Gujarati
 inc-mid,Middle Indo-Aryan
 inc-mit,Mitanni
-inc-mor,Middle Odia
+inc-mor,Middle Oriya
 inc-nor,Northern Indo-Aryan
 inc-nwe,Northwestern Indo-Aryan
 inc-oas,Early Assamese
@@ -3521,7 +3521,7 @@ inc-obn,Old Bengali
 inc-ogu,Old Gujarati
 inc-ohi,Old Hindi
 inc-old,Old Indo-Aryan
-inc-oor,Old Odia
+inc-oor,Old Oriya
 inc-opa,Old Punjabi
 inc-ork,Old Kamta
 inc-pac,Central Pahari
@@ -3661,7 +3661,7 @@ itc-pra,Praenestine
 itc-pro,Proto-Italic
 itc-psa,Pre-Samnite
 itc-sbl,Osco-Umbrian
-itd,Southern Tidung
+itd,Southern Tidong
 ite,Itene
 iti,Inlaod Itneg
 itk,Judeo-Italian
@@ -3669,13 +3669,13 @@ itl,Itelmen
 itm,Itu Mbon Uzo
 ito,Itonama
 itr,Iteri
-its,Itsekiri
+its,Isekiri
 itt,Maeng Itneg
 itv,Itawit
 itw,Ito
 itx,Itik
 ity,Moyadan Itneg
-itz,Itza
+itz,Itzá
 iu,Inuktitut
 ium,Iu Mien
 ivb,Ibatan
@@ -3761,9 +3761,9 @@ jim,Jimjimen
 jio,Jiamao
 jiq,Khroskyabs
 jit,Jita
-jiu,Youle Jino
+jiu,Youle Jinuo
 jiv,Shuar
-jiy,Buyuan Jino
+jiy,Buyuan Jinuo
 jje,Jeju
 jjr,Zhár
 jka,Kaera
@@ -3858,7 +3858,7 @@ kay,Kamayurá
 kba,Kalarko
 kbb,Kaxuyana
 kbc,Kadiwéu
-kbd,East Circassian
+kbd,Kabardian
 kbe,Kanju
 kbg,Khamba
 kbh,Camsá
@@ -3866,9 +3866,9 @@ kbi,Kaptiau
 kbj,Kari
 kbk,Grass Koiari
 kbm,Iwal
-kbn,Kare (Central Africa)
+kbn,Kare (Africa)
 kbo,Keliko
-kbp,Kabiye
+kbp,Kabiyé
 kbq,Kamano
 kbr,Kafa
 kbs,Kande
@@ -3917,7 +3917,7 @@ kdg,Seba
 kdh,Tem
 kdi,Kumam
 kdj,Karamojong
-kdk,Numèè
+kdk,Numee
 kdl,Tsikimba
 kdm,Kagoma
 kdn,Kunda
@@ -3953,7 +3953,7 @@ keg,Tese
 keh,Keak
 kei,Kei
 kej,Kadar
-kek,Q
+kek,Q'eqchi
 kel,Kela-Yela
 kem,Kemak
 ken,Kenyang
@@ -4021,7 +4021,7 @@ kgx,Kamaru
 kgy,Kyerung
 kha,Khasi
 khb,Lü
-khc,North Tukang Besi
+khc,Tukang Besi North
 khd,Bädi Kanum
 khe,Korowai
 khf,Khuen
@@ -4033,7 +4033,7 @@ khi-kho,Khoe
 khi-kho-pro,Proto-Khoe
 khi-kkw,Khoe-Kwadi
 khi-kun,ǃKung
-khi-kxa,Kx
+khi-kxa,Kx'a
 khi-tuu,Tuu
 khj,Kuturmi
 khl,Lusi
@@ -4077,7 +4077,7 @@ kiy,Kirikiri
 kiz,Kisi
 kj,Kwanyama
 kja,Mlap
-kjb,Q
+kjb,Q'anjob'al
 kjc,Coastal Konjo
 kjd,Southern Kiwai
 kje,Kisar
@@ -4087,7 +4087,7 @@ kjh-fyu,Fuyu Kyrgyz
 kji,Zabana
 kjj,Khinalug
 kjk,Highland Konjo
-kjl,Western Parbate Kham
+kjl,Kham
 kjm,Kháng
 kjn,Kunjen
 kjo,Harijan Kinnauri
@@ -4184,7 +4184,7 @@ kmx,Waboda
 kmy,Koma
 kmz,Khorasani Turkish
 kn,Kannada
-kn-hav,Havigannada
+kn-hav,Havyaka Kannada
 kn-kun,Kundagannada
 kna,Kanakuru
 knb,Lubuagan Kalinga
@@ -4324,9 +4324,9 @@ kro-pro,Proto-Kru
 kro-wee,Wee
 kro-wkr,Western Kru
 krp,Korop
-krr,Kru
+krr,Kru'ng
 krs,Kresh
-kru,Kurux
+kru,Kurukh
 krv,Kavet
 krw,Western Krahn
 krx,Karon
@@ -4355,7 +4355,7 @@ kss,Southern Kissi
 kst,Winyé
 ksu,Khamyang
 ksv,Kusu
-ksw,S
+ksw,S'gaw Karen
 ksx,Kedang
 ksy,Kharia Thar
 ksz,Kodaku
@@ -4383,7 +4383,7 @@ ktv,Eastern Katu
 ktw,Kato
 ktx,Kaxararí
 kty,Kango
-ktz,Juǀ
+ktz,Juǀ'hoan
 ku,Kurdish
 ku-pro,Proto-Kurdish
 kub,Kutep
@@ -4395,7 +4395,7 @@ kug,Kupa
 kuh,Kushi
 kui,Kuikúro
 kuj,Kuria
-kuk,Kepo
+kuk,Kepo'
 kul,Kulere
 kum,Kumyk
 kun,Kunama
@@ -4403,12 +4403,12 @@ kuo,Kumukio
 kup,Kunimaipa
 kuq,Karipuna
 kus,Kusaal
-kut,Ktunaxa
+kut,Kutenai
 kuu,Upper Kuskokwim
 kuv,Kur
 kuw,Kpagua
 kux,Kukatja
-kuy,Kuuku-Ya
+kuy,Kuuku-Ya'u
 kuz,Kunza
 kv,Komi
 kva,Bagvalal
@@ -4442,12 +4442,12 @@ kwb,Baa
 kwc,Likwala
 kwd,Kwaio
 kwe,Kwerba
-kwf,Kwara
+kwf,Kwara'ae
 kwg,Sara Kaba Deme
 kwh,Kowiai
 kwi,Awa-Cuaiquer
 kwj,Kwanga
-kwk,Kwak
+kwk,Kwak'wala
 kwl,Kofyar
 kwm,Kwambi
 kwn,Kwangali
@@ -4464,7 +4464,7 @@ kwx,Khirwar
 kwz,Kwadi
 kxa,Kairiru
 kxb,Krobu
-kxc,Konso
+kxc,Khonso
 kxd,Brunei Malay
 kxe,Kakihum
 kxf,Manumanaw Karen
@@ -4478,7 +4478,7 @@ kxn,Kanowit
 kxo,Kanoé
 kxp,Wadiyara Koli
 kxq,Smärky Kanum
-kxr,Manus Koro
+kxr,Koro (New Guinea)
 kxs,Kangjia
 kxt,Koiwat
 kxu,Kui (India)
@@ -4519,7 +4519,7 @@ kzb,Kaibobo
 kzc,Bondoukou Kulango
 kzd,Kadai
 kze,Kosena
-kzf,Da
+kzf,Da'a Kaili
 kzg,Kikai
 kzh,Dongolawi
 kzi,Kelabit
@@ -4579,7 +4579,7 @@ lbc,Lakkia
 lbe,Lak
 lbf,Tinani
 lbg,Laopang
-lbi,La
+lbi,La'bi
 lbj,Ladakhi
 lbk,Central Bontoc
 lbl,Libon Bikol
@@ -4632,7 +4632,7 @@ lek,Leipon
 lel,Lele (Congo)
 lem,Nomaande
 len,Honduran Lenca
-leo,Mengisa
+leo,Leti (Cameroon)
 lep,Lepcha
 leq,Lembena
 ler,Lenkau
@@ -4688,7 +4688,7 @@ lil,Lillooet
 lio,Liki
 lip,Sekpele
 liq,Libido
-lir,Liberian Kreyol
+lir,Liberian English
 lis,Lisu
 liu,Logorik
 liv,Livonian
@@ -4699,7 +4699,7 @@ liz,Libinza
 lja,Golpa
 lje,Rampi
 lji,Laiyolo
-ljl,Li
+ljl,Li'o
 ljp,Lampung Api
 ljw,Yirandali
 ljx,Yuru
@@ -4778,13 +4778,13 @@ lnb,Mbalanhu
 lnd,Lun Bawang
 lng,Lombardic
 lnh,Lanoh
-lni,Daantanai
+lni,Daantanai'
 lnj,Linngithigh
 lnl,South Central Banda
-lnm,Pondi
+lnm,Langam
 lnn,Lorediakarkar
 lno,Lango (Sudan)
-lns,Lamnso
+lns,Lamnso'
 lnu,Longuda
 lnw,Lanima
 lo,Lao
@@ -4802,7 +4802,7 @@ loi,Lomakka
 loj,Lou
 lok,Loko
 lol,Mongo
-lom,Loma
+lom,Looma
 lon,Malawi Lomwe
 loo,Lombo
 lop,Lopa
@@ -4810,7 +4810,7 @@ loq,Lobala
 lor,Téén
 los,Loniu
 lot,Lotuko
-lou,Louisiana Creole
+lou,Louisiana Creole French
 lov,Lopi
 low,Tampias Lobu
 lox,Loun
@@ -4820,13 +4820,13 @@ lpe,Lepki
 lpn,Long Phuri Naga
 lpo,Lipo
 lpx,Lopit
-lra,Rara Bakati
+lra,Rara Bakati'
 lrc,Northern Luri
 lre,Laurentian
 lrg,Laragia
 lri,Marachi
 lrk,Loarki
-lrl,Larestani
+lrl,Lari
 lrm,Marama
 lrn,Lorang
 lro,Laro
@@ -4856,7 +4856,7 @@ ltc,Middle Chinese
 ltc-ear,Early Middle Chinese
 ltc-lat,Late Middle Chinese
 ltg,Latgalian
-lti,Leti
+lti,Leti (Indonesia)
 ltn,Latundê
 lto,Olutsotso
 lts,Lutachoni
@@ -4871,12 +4871,12 @@ luh,Leizhou Min
 lui,Luiseño
 luj,Luna
 luk,Lunanakha
-lul,Olu
+lul,Olu'bo
 lum,Luimbi
 lun,Lunda
 luo,Luo
 lup,Lumbu
-luq,Lucumí
+luq,Lucumi
 lur,Laura
 lus,Mizo
 lut,Lushootseed
@@ -4886,7 +4886,7 @@ luv,Luwati
 luy,Luhya
 luz,Southern Luri
 lv,Latvian
-lva,Maku
+lva,Maku'a
 lvi,Lawi
 lvk,Lavukaleve
 lvl,Lwel
@@ -4906,7 +4906,7 @@ lxm,Lakurumau
 lya,Layakha
 lyg,Lyngngam
 lyn,Luyana
-lzh,Classical Chinese
+lzh,Literary Chinese
 lzh-KO,Korean Classical Chinese
 lzh-VI,Vietnamese Classical Chinese
 lzh-cii,Ci
@@ -4966,7 +4966,7 @@ mbt,Matigsalug Manobo
 mbu,Mbula-Bwazza
 mbv,Mbulungish
 mbw,Maring
-mbx,Mari (Sepik)
+mbx,Sepik Mari
 mby,Memoni
 mbz,Amoltepec Mixtec
 mca,Maca
@@ -4976,7 +4976,7 @@ mcd,Sharanahua
 mce,Itundujia Mixtec
 mcf,Matsés
 mcg,Mapoyo
-mch,Ye
+mch,Maquiritari
 mci,Mese
 mcj,Mvanip
 mck,Mbunda
@@ -5032,9 +5032,9 @@ mej,Meyah
 mek,Mekeo
 mel,Central Melanau
 mem,Mangala
-men,Mende (Sierra Leone)
+men,Mende
 meo,Kedah Malay
-mep,Miriwoong
+mep,Miriwung
 meq,Merey
 mer,Meru
 mes,Masmaje
@@ -5042,7 +5042,7 @@ met,Mato
 meu,Motu
 mev,Mano
 mew,Maaka
-mey,Hassaniya Arabic
+mey,Hassaniya
 mez,Menominee
 mfa,Pattani Malay
 mfb,Bangka
@@ -5085,12 +5085,12 @@ mgk,Mawes
 mgl,Maleu-Kilenge
 mgm,Mambae
 mgn,Mbangi
-mgo,Meta
+mgo,Meta'
 mgp,Eastern Magar
 mgq,Malila
 mgr,Mambwe-Lungu
 mgs,Manda (Tanzania)
-mgt,Mwakai
+mgt,Mongol
 mgu,Mailu
 mgv,Matengo
 mgw,Matumbi
@@ -5103,8 +5103,8 @@ mhc,Mocho
 mhd,Mbugu
 mhe,Besisi
 mhf,Mamaa
-mhg,Marrgu
-mhi,Ma
+mhg,Margu
+mhi,Ma'di
 mhj,Mogholi
 mhk,Mungaka
 mhl,Mauwake
@@ -5119,12 +5119,12 @@ mht,Mandahuaca
 mhu,Taraon
 mhw,Mbukushu
 mhx,Lhao Vo
-mhy,Ma
+mhy,Ma'anyan
 mhz,Mor (Austronesian)
-mi,Māori
+mi,Maori
 mia,Miami
 mib,Atatláhuca Mixtec
-mic,Mi
+mic,Mi'kmaq
 mid,Mandaic
 mie,Ocotepec Mixtec
 mif,Mofu-Gudur
@@ -5241,9 +5241,9 @@ mkr,Malas
 mks,Silacayoapan Mixtec
 mkt,Vamale
 mku,Konyanka Maninka
-mkv,Mav̋ea
+mkv,Mafea
 mkx,Cinamiguin Manobo
-mky,Taba
+mky,East Makian
 mkz,Makasae
 ml,Malayalam
 mla,Tamambo
@@ -5264,7 +5264,7 @@ mlp,Bargam
 mlq,Western Maninkakan
 mlr,Vame
 mls,Masalit
-mlu,To
+mlu,To'abaita
 mlv,Mwotlap
 mlw,Moloko
 mlx,Malfaxal
@@ -5273,11 +5273,11 @@ mma,Mama
 mmb,Momina
 mmc,Michoacán Mazahua
 mmd,Maonan
-mme,Tirax
+mme,Mae
 mmf,Mundat
 mmg,North Ambrym
 mmh,Mehináku
-mmi,Hember Avu
+mmi,Musar
 mmj,Majhwar
 mmk,Mukha-Dora
 mml,Man Met
@@ -5314,7 +5314,7 @@ mnl,Tiale
 mnm,Mapena
 mnn,Southern Mnong
 mno,Manobo
-mnp,Northern Min
+mnp,Min Bei
 mnq,Minriq
 mnr,Mono (California)
 mns,Mansi
@@ -5328,7 +5328,7 @@ mnt,Maykulan
 mnu,Mer
 mnv,Rennellese
 mnw,Mon
-mnx,Sougb
+mnx,Manikion
 mny,Manyawa
 mnz,Moni
 moa,Mwan
@@ -5340,7 +5340,7 @@ moh,Mohawk
 moi,Mboi
 moj,Monzombo
 mok,Morori
-mom,Mangue
+mom,Monimbo
 moo,Monom
 mop,Mopan Maya
 moq,Mor (Papuan)
@@ -5405,17 +5405,17 @@ mqy,Manggarai
 mqz,Malasanga
 mr,Marathi
 mra,Mlabri
-mrb,Sungwadia
+mrb,Marino
 mrc,Maricopa
 mrd,Western Magar
-mre,Martha
+mre,Martha's Vineyard Sign Language
 mrf,Elseng
 mrg,Mising
 mrh,Mara Chin
 mrj,Western Mari
 mrk,Hmwaveke
 mrl,Mortlockese
-mrm,Mwerlap
+mrm,Merlav
 mrn,Cheke Holo
 mro,Mru
 mrp,Morouas
@@ -5466,7 +5466,7 @@ mtg,Una
 mth,Munggui
 mti,Maiwa (New Guinea)
 mtj,Moskona
-mtk,Mbe
+mtk,Mbe'
 mtl,Montol
 mtm,Mator
 mtn,Matagalpa
@@ -5477,13 +5477,13 @@ mtr,Mewari
 mts,Yora
 mtt,Mota
 mtu,Tututepec Mixtec
-mtv,Asaro
+mtv,Asaro'o
 mtw,Magahat
 mtx,Tidaá Mixtec
 mty,Nabi
 mua,Mundang
 mub,Mubi
-muc,Mbu
+muc,Mbu'
 mud,Mednyj Aleut
 mue,Media Lengua
 mug,Musgu
@@ -5540,7 +5540,7 @@ mwk,Kita Maninkakan
 mwl,Mirandese
 mwm,Sar
 mwn,Nyamwanga
-mwo,Sungwadaga
+mwo,Central Maewo
 mwp,Kala Lagaw Ya
 mwq,Mün Chin
 mwr,Marwari
@@ -5583,9 +5583,9 @@ myf,Bambassi
 myg,Manta
 myh,Makah
 myj,Mangayat
-myk,Mamara
+myk,Mamara Senoufo
 myl,Moma
-mym,Me
+mym,Me'en
 myn,Mayan
 myn-chl,Ch'olti'
 myn-pro,Proto-Mayan
@@ -5628,7 +5628,7 @@ na,Nauruan
 naa,Namla
 nab,Nambikwara
 nac,Narak
-nae,Naka
+nae,Naka'ela
 naf,Nabak
 nag,Naga Pidgin
 nah,Nahuatl
@@ -5715,7 +5715,7 @@ nai-yup,Yupiltepeque
 naj,Nalu
 nak,Nakanai
 nal,Nalik
-nam,Ngan
+nam,Ngan'gityemerri
 nan,Min Nan
 nan-anx,Anxi Hokkien
 nan-cha,Changtai Hokkien
@@ -5728,7 +5728,7 @@ nan-hbl-TW,Taiwanese Hokkien
 nan-hlh,Hailufeng Min
 nan-hok,Hokkien
 nan-hou,Houlu Min
-nan-hui,Hui
+nan-hui,Hui'an Hokkien
 nan-jin,Jinjiang Hokkien
 nan-jj,Jinjiang Hokkien
 nan-kin,Kinmenese Hokkien
@@ -5740,14 +5740,14 @@ nan-qia,Qianlu Min
 nan-qua,Quanzhou Hokkien
 nan-qz,Quanzhou Hokkien
 nan-spm,Southern Malaysian Hokkien
-nan-ton,Tong
+nan-ton,Tong'an Hokkien
 nan-tws,Teochew
 nan-xia,Xiamen Hokkien
 nan-xm,Amoy
 nan-yon,Yongchun Hokkien
 nan-zha,Zhangzhou Hokkien
 nan-zhe,Zhenan Min
-nan-zho,Zhao
+nan-zho,Zhao'an Hokkien
 nan-zhp,Zhangping Hokkien
 nan-zsh,Sanxiang Min
 nan-zz,Zhangzhou Hokkien
@@ -5773,7 +5773,7 @@ nbh,Ngamo
 nbi,Mao Naga
 nbj,Ngarinman
 nbk,Nake
-nbm,Ngbaka Ma
+nbm,Ngbaka Ma'bo
 nbn,Kuri
 nbo,Nkukoli
 nbp,Nnam
@@ -5794,7 +5794,7 @@ ncc,Ponam
 ncd,Nachering
 nce,Yale
 ncf,Notsi
-ncg,Nisga
+ncg,Nisga'a
 nch,Central Huasteca Nahuatl
 nci,Classical Nahuatl
 ncj,Northern Puebla Nahuatl
@@ -5838,7 +5838,7 @@ ndx,Nduga
 ndy,Lutos
 ndz,Ndogo
 ne,Nepali
-nea,Eastern Ngad
+nea,Eastern Ngad'a
 neb,Toura
 nec,Nedebang
 ned,Nde-Gbite
@@ -5863,7 +5863,7 @@ ney,Neyo
 nez,Nez Perce
 nfa,Dhao
 nfd,Ahwai
-nfl,Äiwoo
+nfl,Aiwoo
 nfr,Nafaanra
 nfu,Mfumte
 ng,Ndonga
@@ -5964,7 +5964,7 @@ ngf-sab,Sabakor
 ngf-sad,Southern Adelbert
 ngf-sak,Sau-Angal-Kewa
 ngf-san,Sankwep
-ngf-sbh,South Bird
+ngf-sbh,South Bird's Head
 ngf-sim,Simbu
 ngf-sog,Sogeram
 ngf-sop,Sopac
@@ -5992,7 +5992,7 @@ ngi,Ngizim
 ngj,Ngie
 ngk,Ngalkbun
 ngl,Lomwe
-ngm,Ngatik Men
+ngm,Ngatik Men's Creole
 ngn,Ngwo
 ngo,Ngoni
 ngp,Ngulu
@@ -6164,7 +6164,7 @@ nix,Hema
 niy,Ngiti
 niz,Ningil
 nja,Nzanyi
-njb,Nocte
+njb,Nocte Naga
 njh,Lotha Naga
 nji,Gudanji
 njj,Njen
@@ -6215,7 +6215,7 @@ nlj,Nyali
 nlk,Ninia Yali
 nll,Nihali
 nlm,Mankiyali
-nlo,Ngwi
+nlo,Ngul
 nlq,Lao Naga
 nlu,Nchumbulu
 nlv,Orizaba Nahuatl
@@ -6273,7 +6273,7 @@ nnv,Nukunu
 nnw,Southern Nuni
 nnx,Ngong
 nny,Nyangga
-nnz,Nda
+nnz,Nda'nda'
 no,Norwegian
 noa,Woun Meu
 noc,Nuk
@@ -6317,7 +6317,7 @@ nqk,Kura Ede Nago
 nql,Ngendelengo
 nqm,Ndom
 nqn,Nen
-nqo,N
+nqo,N'Ko
 nqq,Kyan-Karyaw Naga
 nqy,Akyaung Ari
 nr,Southern Ndebele
@@ -6365,7 +6365,7 @@ nsw,Navut
 nsx,Nsongo
 nsy,Nasal
 nsz,Nisenan
-ntd,Northern Tidung
+ntd,Northern Tidong
 nte,Nathembo
 ntg,Ngantangarra
 nti,Natioro
@@ -6381,7 +6381,7 @@ ntw,Nottoway
 ntx,Somra
 nty,Mantsi
 ntz,Natanzi
-nua,Yuanga
+nua,Yuaga
 nub,Nubian
 nub-har,Haraza
 nub-hil,Hill Nubian
@@ -6396,7 +6396,7 @@ nui,Ngumbi
 nuj,Nyole (Uganda)
 nuk,Nootka
 nul,Nusa Laut
-num,Niuafo
+num,Niuafo'ou
 nun,Anong
 nuo,Nguôn
 nup,Nupe
@@ -6405,7 +6405,7 @@ nur,Nuguria
 nur-nor,Northern Nuristani
 nur-sou,Southern Nuristani
 nus,Nuer
-nut,Nùng
+nut,Nung
 nuu,Ngbundu
 nuv,Northern Nuni
 nuw,Nguluwan
@@ -6455,7 +6455,7 @@ nyl,Nyeu
 nym,Nyamwezi
 nyn,Nyankole
 nyo,Nyoro
-nyp,Nyang
+nyp,Nyang'i
 nyq,Nayini
 nys,Nyunga
 nyt,Nyawaygi
@@ -6541,7 +6541,7 @@ okk,Kwamtim One
 okl,Old Kentish Sign Language
 okm,Middle Korean
 okm-ear,Early Middle Korean
-okn,Okinoerabu
+okn,Oki-No-Erabu
 oko,Old Korean
 oko-lat,Late Old Korean
 okr,Kirike
@@ -6589,7 +6589,7 @@ omq-sjq,San Juan Quiahije Chatino
 omq-tel,Teposcolula Mixtec
 omq-teo,Teojomulco Chatino
 omq-tri,Triqui
-omq-tri-pro,Proto-Triqui
+omq-tri-pro,Proto-Trique
 omq-zap,Zapotecan
 omq-zap-pro,Proto-Zapotecan
 omq-zpc,Zapotec
@@ -6610,7 +6610,7 @@ omv-ome,Ometo
 omv-pro,Proto-Omotic
 omw,South Tairora
 omx,Old Mon
-ona,Selk
+ona,Selk'nam
 onb,Lingao
 one,Oneida
 ong,Olo
@@ -6626,7 +6626,7 @@ ont,Ontenu
 onu,Unua
 onw,Old Nubian
 onx,Pidgin Onin
-ood,O
+ood,O'odham
 oog,Ong
 oon,Önge
 oor,Oorlams
@@ -6639,7 +6639,7 @@ opm,Oksapmin
 opo,Opao
 opt,Opata
 opy,Ofayé
-or,Odia
+or,Oriya
 ora,Oroha
 orc,Orma
 ore,Orejón
@@ -6647,7 +6647,7 @@ org,Oring
 orh,Oroqen
 oro,Orokolo
 orr,Oruma
-ort,Adivasi Odia
+ort,Adivasi Oriya
 oru,Ormuri
 oru-kan,Kaniguram
 oru-log,Logar
@@ -6656,8 +6656,8 @@ orw,Oro Win
 orx,Oro
 orz,Ormu
 os,Ossetian
-os-dig,Digor Ossetian
-os-iro,Iron Ossetian
+os-dig,Digor
+os-iro,Iron
 os-pro,Proto-Ossetic
 osa,Osage
 osc,Oscan
@@ -6704,7 +6704,7 @@ owl,Old Welsh
 oyb,Oy
 oyd,Oyda
 oym,Wayampi
-oyy,Oya
+oyy,Oya'oya
 ozm,Koonzime
 pa,Punjabi
 paa,Papuan
@@ -6725,7 +6725,7 @@ paa-bul,Bulaka River
 paa-bvi,Betaf-Vitou
 paa-clp,Central Lakes Plain
 paa-dtu,Doso-Turumsa
-paa-ebh,East Bird
+paa-ebh,East Bird's Head
 paa-eel,Eastern Eleman
 paa-egb,East Geelvink Bay
 paa-eke,East Keram
@@ -6751,7 +6751,7 @@ paa-kko,Kaure-Kosare
 paa-kmn,Kómnzo
 paa-koa,Kombio-Arapesh
 paa-kol,Kolopom
-paa-kom,Kombio
+paa-kom,Kómnzo
 paa-kun,Kunimaipan
 paa-kwa,Kwalean
 paa-kwe,Kwerba proper
@@ -6817,7 +6817,7 @@ paa-tti,Ternate-Tidore
 paa-wal,Walio
 paa-wap,Wapei
 paa-war,Waris
-paa-wbh,West Bird
+paa-wbh,West Bird's Head
 paa-wel,Western Eleman
 paa-wig,West Inland Gulf
 paa-wke,West Keram
@@ -6848,7 +6848,7 @@ par,Panamint
 pas,Papasena
 pat,Papitalai
 pau,Palauan
-pav,Wari
+pav,Wari'
 paw,Pawnee
 pax,Pankararé
 pay,Pech
@@ -6868,7 +6868,7 @@ pbp,Badyara
 pbr,Pangwa
 pbs,Central Pame
 pbv,Pnar
-pby,Pyu (New Guinea)
+pby,Pyu
 pca,Santa Inés Ahuatempan Popoloca
 pcb,Pear
 pcc,Bouyei
@@ -6938,11 +6938,11 @@ phi-nag,Nagtipunan Agta
 phi-pro,Proto-Philippine
 phj,Pahari Newari
 phk,Phake
-phl,Palula
+phl,Phalura
 phm,Phimbi
 phn,Phoenician
 pho,Phunoi
-phq,Phana
+phq,Phana'
 phr,Pahari-Potwari
 pht,Phu Thai
 phu,Phuan
@@ -6995,7 +6995,7 @@ pla,Miani
 plb,Polonombauk
 plc,Central Palawano
 pld,Polari
-ple,Palu
+ple,Palu'e
 plg,Pilagá
 plh,Paulohi
 plj,Polci
@@ -7004,17 +7004,17 @@ pll,Shwe Palaung
 pln,Palenquero
 plo,Oluta Popoluca
 plq,Palaic
-plr,Palaka
+plr,Palaka Senoufo
 pls,San Marcos Tlalcoyalco Popoloca
 plu,Palikur
 plv,Southwest Palawano
-plw,Brooke
+plw,Brooke's Point Palawano
 ply,Bolyu
 plz,Paluan
-pma,Paamese
+pma,Paama
 pmb,Pambia
 pmd,Pallanganmiddang
-pme,Pwaamèi
+pme,Pwaamei
 pmf,Pamona
 pmh,Maharastri Prakrit
 pmi,Northern Pumi
@@ -7025,7 +7025,7 @@ pmm,Pol
 pmn,Pam
 pmo,Pom
 pmq,Northern Pame
-pmr,Manat
+pmr,Paynamar
 pms,Piedmontese
 pms-old,Old Piedmontese
 pmt,Tuamotuan
@@ -7035,7 +7035,7 @@ pmx,Poumei Naga
 pmy,Papuan Malay
 pmz,Southern Pame
 pna,Punan Bah-Biau
-pnb,Western Punjabi
+pnb,Western Panjabi
 pnc,Pannei
 pnd,Mpinda
 pne,Western Penan
@@ -7043,7 +7043,7 @@ png,Pongu
 pnh,Penrhyn
 pni,Aoheng
 pnj,Pinjarup
-pnk,Paunaka
+pnk,Paunaca
 pnl,Paleni
 pnm,Punan Batu
 pnn,Pinai-Hagahai
@@ -7063,13 +7063,13 @@ poc,Poqomam
 poe,San Juan Atzingo Popoloca
 pof,Poke
 pog,Potiguára
-poh,Poqomchi
+poh,Poqomchi'
 poi,Highland Popoluca
 pok,Pokangá
 pom,Southeastern Pomo
 pon,Pohnpeian
 poo,Central Pomo
-pop,Pwapwâ
+pop,Pwapwa
 poq,Texistepec Popoluca
 pos,Sayula Popoluca
 pot,Potawatomi
@@ -7154,7 +7154,7 @@ ppq,Pei
 pps,San Luís Temalacayuca Popoloca
 ppt,Pa
 ppu,Papora
-pqa,Pa
+pqa,Pa'a
 pqe,Eastern Malayo-Polynesian
 pqe-pro,Proto-Eastern Malayo-Polynesian
 pqm,Malecite-Passamaquoddy
@@ -7192,7 +7192,7 @@ prl,Peruvian Sign Language
 prm,Kibiri
 prn,Prasuni
 pro,Old Occitan
-prq,Perené Ashéninka
+prq,Ashéninka Perené
 prr,Puri
 prs,Dari
 prt,Phai
@@ -7241,10 +7241,10 @@ pt,Portuguese
 pt-BR,Brazilian Portuguese
 pt-PT,European Portuguese
 pta,Pai Tavytera
-pth,Pataxó Hã-Hã-Hãe
+pth,Pataxó Hã-Ha-Hãe
 pti,Pintiini
 ptn,Patani
-pto,Zo
+pto,Zo'é
 ptp,Patep
 ptq,Pattapu
 ptr,Piamatsina
@@ -7288,7 +7288,7 @@ pym,Fyam
 pyn,Poyanáwa
 pys,Paraguayan Sign Language
 pyu,Puyuma
-pyx,Pyu (Myanmar)
+pyx,Tircul
 pyy,Pyen
 pzh,Pazeh
 pzn,Para Naga
@@ -7317,7 +7317,7 @@ qfa-kad-pro,Proto-Kadu
 qfa-kms,Kam-Sui
 qfa-kms-pro,Proto-Kam-Sui
 qfa-kor,Koreanic
-qfa-kor-pro,Proto-Koreanic
+qfa-kor-pro,Proto-Korean
 qfa-kra,Kra
 qfa-kra-pro,Proto-Kra
 qfa-lic,Hlai
@@ -7358,7 +7358,7 @@ qsb-grc,Pre-Greek
 qsb-ibe,Paleo-Hispanic
 qu,Quechua
 qua,Quapaw
-quc,K
+quc,K'iche'
 qui,Quileute
 qum,Sipakapense
 qun,Quinault
@@ -7405,7 +7405,7 @@ ray,Rapa
 raz,Rahambuu
 rbb,Rumai Palaung
 rbk,Northern Bontoc
-rbl,East Miraya Bikol
+rbl,Miraya Bikol
 rcf,Réunion Creole French
 rdb,Rudbari
 rdb-jir,Jirofti
@@ -7425,7 +7425,7 @@ res,Reshe
 ret,Retta
 rey,Reyesano
 rga,Roria
-rge,Romano-Greek
+rge,Romani Greek
 rgk,Rangkas
 rgn,Romagnol
 rgn-old,Old Romagnol
@@ -7452,7 +7452,7 @@ rki,Rakhine
 rkm,Marka
 rkt,Kamta
 rkw,Arakwal
-rm,Romansh
+rm,Romansch
 rm-gri,Rumantsch Grischun
 rm-old,Old Romansh
 rm-put,Puter Romansh
@@ -7527,7 +7527,7 @@ roa-oil,Oïl
 roa-oit,Old Italian
 roa-ole,Old Leonese
 roa-ona,Old Navarro-Aragonese
-roa-opt,Old Galician-Portuguese
+roa-opt,Old Portuguese
 roa-orl,Orléanais
 roa-poi,Poitevin-Saintongeais
 roa-pro,Proto-Romance
@@ -7536,7 +7536,7 @@ roa-sou,Southern Romance
 roa-tar,Tarantino
 roa-tou,Tourangeau
 roa-wes,Western Romance
-rob,Tae
+rob,Tae'
 roc,Cacgia Roglai
 rod,Rogo
 roe,Ronji
@@ -7545,7 +7545,7 @@ rog,Northern Roglai
 rol,Romblomanon
 rom,Romani
 roo,Rotokas
-rop,Australian Kriol
+rop,Kriol
 ror,Rongga
 rou,Runga
 row,Dela-Oenale
@@ -7567,7 +7567,7 @@ rtw,Rathawi
 ru,Russian
 rub,Gungu
 ruc,Ruuli
-rue,Carpathian Rusyn
+rue,Rusyn
 ruf,Luguru
 rug,Roviana
 ruh,Ruga
@@ -7589,7 +7589,7 @@ rwm,Amba
 rwo,Rawa
 rxd,Ngardi
 rxw,Karuwali
-ryn,Northern Amami Ōshima
+ryn,Northern Amami-Oshima
 rys,Yaeyama
 ryu,Okinawan
 rzh,Razihi
@@ -7743,7 +7743,7 @@ sai-tyu,Ticuna-Yuri
 sai-ucp,Uru-Chipaya
 sai-ven,Venezuelan Cariban
 sai-wai,Waitaká
-sai-way,Wayumara
+sai-way,Wayumará
 sai-wic,Wichí
 sai-wit,Witotoan
 sai-wit-pro,Proto-Witotoan
@@ -7776,7 +7776,7 @@ say,Saya
 saz,Saurashtra
 sba,Ngambay
 sbb,Simbo
-sbc,Gele
+sbc,Gele'
 sbd,Southern Samo
 sbe,Saliba (New Guinea)
 sbf,Shabo
@@ -7790,7 +7790,7 @@ sbm,Sagala
 sbn,Sindhi Bhil
 sbo,Sabüm
 sbp,Sangu (Tanzania)
-sbq,Sirva
+sbq,Sileibi
 sbr,Sembakung Murut
 sbr-prk,Sabari
 sbs,Subiya
@@ -7821,10 +7821,10 @@ sco-ins,Insular Scots
 sco-nor,Northern Scots
 sco-osc,Early Scots
 sco-smi,Middle Scots
-sco-sou,Southern Scots
+sco-sou,South Scots
 sco-uls,Ulster Scots
 scp,Yolmo
-scq,Sa
+scq,Sa'och
 scs,North Slavey
 scu,Shumcho
 scv,Sheni
@@ -7832,7 +7832,7 @@ scw,Sha
 scx,Sicel
 scz,Shetland
 sd,Sindhi
-sda,Toraja-Sa
+sda,Toraja-Sa'dan
 sdb,Shabak
 sdc,Sassarese
 sde,Surubu
@@ -7880,7 +7880,7 @@ sea,Semai
 sec,Sechelt
 sed,Sedang
 see,Seneca
-sef,Cebaara
+sef,Cebaara Senoufo
 seg,Segeju
 seh,Sena
 sei,Seri
@@ -7922,15 +7922,15 @@ sem-tay,Taymanitic
 sem-tha,Thamudic
 sem-wes,West Semitic
 sem-wes-pro,Proto-West Semitic
-sen,Nanerige
-seo,Asaba
-sep,Sicite
-seq,Senara
+sen,Nanerigé Sénoufo
+seo,Suarmin
+sep,Sìcìté Sénoufo
+seq,Senara Sénoufo
 ser,Serrano
 ses,Koyraboro Senni
 set,Sentani
 seu,Serui-Laut
-sev,Nyarafolo
+sev,Nyarafolo Senoufo
 sew,Sewa Bay
 sey,Secoya
 sez,Senthang Chin
@@ -8002,7 +8002,7 @@ shv,Shehri
 shw,Shwai
 shx,She
 shy,Tachawit
-shz,Syenara
+shz,Syenara Senoufo
 si,Sinhalese
 si-med,Medieval Sinhalese
 sia,Akkala Sami
@@ -8011,12 +8011,12 @@ sid,Sidamo
 sie,Simaa
 sif,Siamou
 sig,Paasaal
-sih,Sîshëë
+sih,Zire
 sii,Shom Peng
 sij,Numbami
 sik,Sikiana
 sil,Tumulung Sisaala
-sim,Mende (New Guinea)
+sim,Seim
 sio,Siouan
 sio-dhe,Dhegihan
 sio-dkt,Dakotan
@@ -8134,7 +8134,7 @@ sjn,Sindarin
 sjo,Xibe
 sjp,Surjapuri
 sjr,Siar-Lak
-sjs,Senhaja de Srair
+sjs,Senhaja De Srair
 sjt,Ter Sami
 sju,Ume Sami
 sjw,Shawnee
@@ -8144,7 +8144,7 @@ skb,Saek
 skc,Ma Manda
 skd,Southern Sierra Miwok
 ske,Ske
-skf,Mekéns
+skf,Sakirabiá
 skh,Sikule
 ski,Sika
 skj,Seke
@@ -8168,12 +8168,12 @@ sl,Slovene
 sla,Slavic
 sla-pro,Proto-Slavic
 slc,Saliba (Colombia)
-sld,Sisaala
+sld,Sissala
 sle,Sholaga
 slf,Swiss-Italian Sign Language
 slg,Selungai Murut
-slh,Southern Lushootseed
-sli,Silesian East Central German
+slh,Southern Puget Sound Salish
+sli,Silesian German
 slj,Salumá
 sll,Salt-Yui
 slm,Pangutaran Sama
@@ -8187,7 +8187,7 @@ slu,Selaru
 slw,Sialum
 slx,Salampasu
 sly,Selayar
-slz,Ma
+slz,Ma'ya
 sm,Samoan
 sma,Southern Sami
 smb,Simbari
@@ -8224,7 +8224,7 @@ sni,Sensi
 snj,Riverain Sango
 snk,Soninke
 snl,Sangil
-snm,Southern Ma
+snm,Southern Ma'di
 snn,Siona
 sno,Snohomish
 snp,Siane
@@ -8232,7 +8232,7 @@ snq,Sangu (Gabon)
 snr,Sihan
 sns,Nahavaq
 snu,Senggi
-snv,Sa
+snv,Sa'ban
 snw,Selee
 snx,Sam
 sny,Saniyo-Hiyewe
@@ -8310,7 +8310,7 @@ srm,Saramaccan
 srn,Sranan Tongo
 srq,Sirionó
 srr,Serer
-srs,Tsuut
+srs,Sarcee
 srt,Sauri
 sru,Suruí
 srv,Waray Sorsogon
@@ -8342,7 +8342,7 @@ ssm,Semnam
 ssn,Waata
 sso,Sissano
 ssp,Spanish Sign Language
-ssq,So
+ssq,So'a
 ssr,Swiss-French Sign Language
 sss,Sô
 sst,Sinasina
@@ -8371,7 +8371,7 @@ str,Saanich
 sts,Shumashti
 stt,Budeh Stieng
 stu,Samtao
-stv,Silt
+stv,Silt'e
 stw,Satawalese
 sty,Siberian Tatar
 su,Sundanese
@@ -8387,7 +8387,7 @@ suq,Suri
 sur,Mwaghavul
 sus,Susu
 sut,Subtiaba
-suv,Puroik
+suv,Sulung
 suw,Sumbwa
 sux,Sumerian
 suy,Suyá
@@ -8431,7 +8431,7 @@ sxn,Sangir
 sxo,Sorothaptic
 sxr,Saaroa
 sxs,Sasaru
-sxu,Upper Saxon German
+sxu,Upper Saxon
 sxw,Saxwe Gbe
 sya,Siang
 syb,Central Subanen
@@ -8491,7 +8491,7 @@ tao,Yami
 tap,Taabwa
 taq,Tamasheq
 tar,Central Tarahumara
-tas,Tây Bồi
+tas,Tay Boi
 tau,Upper Tanana
 tav,Tatuyo
 taw,Tai
@@ -8568,7 +8568,7 @@ tbs,Tanguat
 tbt,Kitembo
 tbu,Tubar
 tbv,Tobo
-tbw,Aborlan Tagbanwa
+tbw,Tagbanwa
 tbx,Kapin
 tby,Tabaru
 tbz,Ditammari
@@ -8582,13 +8582,13 @@ tcg,Tamagario
 tch,Turks and Caicos Creole English
 tci,Wára
 tck,Tchitchege
-tcl,Taman (Myanmar)
-tcm,Tanah Merah
+tcl,Taman (Burma)
+tcm,Tanahmerah
 tco,Taungyo
 tcp,Tawr Chin
 tcq,Kaiy
 tcs,Torres Strait Creole
-tct,T
+tct,T'en
 tcu,Southeastern Tarahumara
 tcw,Tecpatlán Totonac
 tcx,Toda
@@ -8642,7 +8642,7 @@ tex,Tennet
 tey,Tulishi
 tez,Tetserret
 tfi,Tofin Gbe
-tfn,Dena
+tfn,Dena'ina
 tfo,Tefaro
 tfr,Teribe
 tft,Ternate
@@ -8664,7 +8664,7 @@ tgs,Nume
 tgt,Central Tagbanwa
 tgu,Tanggu
 tgv,Tingui-Boto
-tgw,Tagwana
+tgw,Tagwana Senoufo
 tgx,Tagish
 tgy,Togoyo
 th,Thai
@@ -8731,12 +8731,12 @@ tke,Takwane
 tkf,Tukumanféd
 tkl,Tokelauan
 tkm,Takelma
-tkn,Tokunoshima
+tkn,Toku-No-Shima
 tkp,Tikopia
 tkq,Tee
 tkr,Tsakhur
 tks,Ramandi
-tks-cal,Chali Tati
+tks-cal,Chali
 tks-dan,Danesfani
 tks-ebr,Ebrahimabadi
 tks-esf,Esfarvarini
@@ -8765,7 +8765,7 @@ tlj,Talinga-Bwisi
 tlk,Taloki
 tll,Tetela
 tlm,Tolomako
-tln,Talondo
+tln,Talondo'
 tlo,Talodi
 tlp,Filomena Mata-Coahuitlán Totonac
 tlq,Tai Loi
@@ -8834,11 +8834,11 @@ tnr,Bedik
 tns,Tenis
 tnt,Tontemboan
 tnu,Tay Khang
-tnv,Tanchangya
+tnv,Tangchangya
 tnw,Tonsawang
 tnx,Tanema
 tny,Tongwe
-tnz,Ten
+tnz,Ten'edn
 to,Tongan
 tob,Toba
 toc,Coyutla Totonac
@@ -8863,14 +8863,14 @@ tox,Tobian
 toy,Topoiyo
 toz,To
 tpa,Taupota
-tpc,Azoyú Me
+tpc,Azoyú Me'phaa
 tpe,Tippera
 tpf,Tarpia
 tpg,Kula
 tpi,Tok Pisin
 tpj,Tapieté
 tpk,Tupinikin
-tpl,Tlacoapa Me
+tpl,Tlacoapa Me'phaa
 tpm,Tampulma
 tpn,Tupinambá
 tpo,Tai Pao
@@ -8883,7 +8883,7 @@ tpv,Tanapag
 tpw,Old Tupi
 tpw-lga,Língua Geral Amazônica
 tpw-lgp,Língua Geral Paulista
-tpx,Acatepec Me
+tpx,Acatepec Me'phaa
 tpy,Trumai
 tpz,Tinputz
 tqb,Tembé
@@ -8957,7 +8957,7 @@ tsh,Tsuvan
 tsi,Tsimshian
 tsj,Tshangla
 tsk,Tseku
-tsl,Ts
+tsl,Ts'ün-Lao
 tsm,Turkish Sign Language
 tsp,Northern Toussian
 tsq,Thai Sign Language
@@ -8976,14 +8976,14 @@ ttd,Tauade
 tte,Bwanabwana
 ttf,Tuotomb
 ttg,Tutong
-tth,Upper Ta
+tth,Upper Ta'oih
 tti,Tobati
 ttj,Tooro
 ttk,Totoro
 ttl,Totela
 ttm,Northern Tutchone
 ttn,Towei
-tto,Lower Ta
+tto,Lower Ta'oih
 ttp,Tombelala
 ttq,Tawellemmet
 ttr,Tera
@@ -9033,7 +9033,7 @@ tuy,Tugen
 tuz,Turka
 tva,Vaghua
 tvd,Tsuvadi
-tve,Te
+tve,Te'un
 tvk,Southeast Ambrym
 tvl,Tuvaluan
 tvm,Tela-Masbuar
@@ -9086,7 +9086,7 @@ txx,Tatana
 ty,Tahitian
 tya,Tauya
 tye,Kyenga
-tyh,O
+tyh,O'du
 tyi,Teke-Tsaayi
 tyj,Tai Do
 tyl,Thu Lao
@@ -9101,7 +9101,7 @@ tyx,Teke-Tyee
 tyz,Tày
 tza,Tanzanian Sign Language
 tzh,Tzeltal
-tzj,Tz
+tzj,Tz'utujil
 tzl,Talossan
 tzm,Central Atlas Tamazight
 tzn,Tugun
@@ -9112,7 +9112,7 @@ uan,Kuan
 uar,Tairuma
 uba,Ubang
 ubi,Ubi
-ubl,Buhi
+ubl,Buhi'non Bikol
 ubr,Ubir
 ubu,Umbu-Ungu
 uby,Ubykh
@@ -9152,17 +9152,17 @@ uku,Ukue
 ukw,Ukwuani-Aboh-Ndoni
 uky,Kuuk Yak
 ula,Fungwa
-ulb,Olukumi
+ulb,Ulukwumi
 ulc,Ulch
 ule,Lule
 ulf,Afra
 uli,Ulithian
 ulk,Meriam
 ull,Ullatan
-ulm,Ulumanda
+ulm,Ulumanda'
 uln,Unserdeutsch
-ulu,Uma
-ulw,Ulwa (Nicaragua)
+ulu,Uma' Lung
+ulw,Ulwa
 uma,Umatilla
 umb,Umbundu
 umc,Marrucinian
@@ -9203,7 +9203,7 @@ unz,Unde Kaili
 uok,Uokha
 uon,Kulon
 upi,Umeda
-upv,Northeast Malakula
+upv,Uripiv-Wala-Rano-Atchin
 ur,Urdu
 ura,Urarina
 urb,Urubú-Kaapor
@@ -9227,13 +9227,13 @@ urj-prm-pro,Proto-Permic
 urj-pro,Proto-Uralic
 urj-ugr,Ugric
 urj-ugr-pro,Proto-Ugric
-urk,Urak Lawoi
+urk,Urak Lawoi'
 url,Urali
 urm,Urapmin
 urn,Uruangnirin
 uro,Ura (New Guinea)
 urp,Uru-Pa-In
-urr,Löyöp
+urr,Lehalurup
 urt,Urat
 uru,Urumi
 urv,Uruava
@@ -9284,7 +9284,7 @@ vay,Vayu
 vbb,Southeast Babar
 vbk,Southwestern Bontoc
 ve,Venda
-vec,Venetan
+vec,Venetian
 vec-old,Old Venetan
 ved,Veddah
 vel,Veluws
@@ -9322,7 +9322,7 @@ vmc,Juxtlahuaca Mixtec
 vmd,Mudu Koraga
 vme,East Masela
 vmf,East Franconian
-vmg,Vinitiri
+vmg,Minigir
 vmh,Maraghei
 vmi,Miwa
 vmj,Ixtayutla Mixtec
@@ -9339,15 +9339,15 @@ vmx,Tamazola Mixtec
 vmy,Ayautla Mazatec
 vmz,Mazatlán Mazatec
 vnk,Lovono
-vnm,Neve
+vnm,Neve'ei
 vnp,Vunapu
 vo,Volapük
 vor,Voro
 vot,Votic
-vra,Vera
+vra,Vera'a
 vro,Võro
 vrs,Varisi
-vrt,Burmbar
+vrt,Banam Bay
 vsi,Moldova Sign Language
 vsl,Venezuelan Sign Language
 vsn,Vedic Sanskrit
@@ -9364,7 +9364,7 @@ wac,Wasco-Wishram
 wad,Wandamen
 wae,Walser German
 waf,Wakoná
-wag,Wa
+wag,Wa'ema
 wah,Watubela
 waj,Waffa
 wak,Wakashan
@@ -9399,7 +9399,7 @@ wbr,Wagdi
 wbt,Wanman
 wbv,Wajarri
 wbw,Woi
-wca,Yanomam
+wca,Yanomámi
 wci,Waci Gbe
 wdd,Wandji
 wdg,Wadaginam
@@ -9438,7 +9438,7 @@ wic,Wichita
 wie,Wik-Epa
 wif,Wik-Keyangan
 wig,Wik-Ngathana
-wih,Wik-Me
+wih,Wik-Me'anha
 wii,Minidien
 wij,Wik-Iiyanh
 wik,Wikalkan
@@ -9451,7 +9451,7 @@ wiv,Muduapa
 wiy,Wiyot
 wja,Waja
 wji,Warji
-wka,Kw
+wka,Kw'adza
 wkb,Kumbaran
 wkd,Mo
 wkl,Kalanadi
@@ -9478,7 +9478,7 @@ wmb,Wambaya
 wmc,Wamas
 wmd,Mamaindé
 wme,Wambule
-wmh,Waima
+wmh,Waima'a
 wmi,Wamin
 wmm,Maiwa (Indonesia)
 wmn,Waamwang
@@ -9487,7 +9487,7 @@ wms,Wambon
 wmt,Walmajarri
 wmw,Mwani
 wmx,Womo
-wnb,Mokati
+wnb,Wanambre
 wnc,Wantoat
 wnd,Wandarang
 wne,Waneci
@@ -9502,7 +9502,7 @@ wnw,Wintu
 wny,Wanyi
 wo,Wolof
 woa,Tyaraity
-wob,Wobé
+wob,Wè Northern
 woc,Wogeo
 wod,Wolani
 woe,Woleaian
@@ -9520,7 +9520,7 @@ wpc,Wirö
 wra,Warapu
 wrb,Warluwara
 wrg,Warungu
-wrh,Wiradjuri
+wrh,Wiradhuri
 wri,Wariyangga
 wrk,Garawa
 wrl,Warlmanpa
@@ -9572,7 +9572,7 @@ wwa,Waama
 wwo,Dorig
 wwr,Warrwa
 www,Wawa
-wxa,Waxiang
+wxa,Waxianghua
 wxw,Wardandi
 wya,Wyandot
 wyb,Ngiyambaa
@@ -9646,7 +9646,7 @@ xel,Kelo
 xem,Kembayan
 xep,Epi-Olmec
 xer,Xerénte
-xes,Koromu
+xes,Kesawai
 xet,Xetá
 xeu,Keoru-Ahia
 xfa,Faliscan
@@ -9657,7 +9657,7 @@ xgd,Gudang
 xgf,Gabrielino-Fernandeño
 xgg,Goreng
 xgi,Garingbal
-xgl,Galindian
+xgl,Galindan
 xgm,Darumbal
 xgn,Mongolic
 xgn-cen,Central Mongolic
@@ -9687,7 +9687,7 @@ xil,Illyrian
 xin,Xinca
 xir,Xiriâna
 xis,Kisan
-xiv,Harappan
+xiv,Indus Valley Language
 xiy,Xipaya
 xjb,Minjungbal
 xka,Kalkoti
@@ -9699,7 +9699,7 @@ xkf,Khengkha
 xkg,Kagoro
 xki,Kenyan Sign Language
 xkj,Kajali
-xkk,Kaco
+xkk,Kaco'
 xkl,Bakung
 xkn,Kayan River Kayan
 xko,Kiorr
@@ -9712,8 +9712,8 @@ xku,Kaamba
 xkv,Kgalagadi
 xkw,Kembra
 xkx,Karore
-xky,Uma
-xkz,Kurtöp
+xky,Uma' Lasan
+xkz,Kurtop
 xla,Kamula
 xlb,Loup B
 xlc,Lycian
@@ -9804,7 +9804,7 @@ xml,Malaysian Sign Language
 xmm,Manado Malay
 xmn,Manichaean Middle Persian
 xmo,Morerebi
-xmp,Kuku-Mu
+xmp,Kuku-Mu'inh
 xmq,Kuku-Mangk
 xmr,Meroitic
 xms,Moroccan Sign Language
@@ -9817,13 +9817,13 @@ xna,Ancient North Arabian
 xnb,Kanakanabu
 xnd,Na-Dene
 xnd-pro,Proto-Na-Dene
-xng,Middle Mongol
-xng-ear,Early Middle Mongol
-xng-lat,Late Middle Mongol
+xng,Middle Mongolian
+xng-ear,Early Middle Mongolian
+xng-lat,Late Middle Mongolian
 xnh,Kuanhua
 xni,Ngarigu
 xnk,Nganakarti
-xnn,Northern Kankanaey
+xnn,Northern Kankanay
 xno,Anglo-Norman
 xno-law,Law French
 xnr,Kangri
@@ -9831,7 +9831,7 @@ xns,Kanashi
 xnt,Narragansett
 xnu,Nukunul
 xny,Nyiyaparli
-xoc,O
+xoc,O'chi'chi'
 xod,Kokoda
 xog,Soga
 xoi,Kominimung
@@ -9962,7 +9962,7 @@ xwo,Written Oirat
 xwr,Kwerba Mamberamo
 xww,Wemba-Wemba
 xxb,Boro
-xxk,Ke
+xxk,Ke'o
 xxm,Minkin
 xxr,Koropó
 xxt,Tambora
@@ -9972,7 +9972,7 @@ xyl,Yalakalore
 xyt,Mayi-Thakurti
 xyy,Yorta Yorta
 xzh,Zhang-Zhung
-xzm,Semigallian
+xzm,Zemgalian
 xzp,Ancient Zapotec
 yaa,Yaminahua
 yab,Yuhup
@@ -9982,13 +9982,13 @@ yae,Pumé
 yaf,Yaka
 yag,Yámana
 yah,Yazghulami
-yai,Yaghnobi
+yai,Yagnobi
 yaj,Banda-Yangere
 yak,Yakima
 yal,Yalunka
 yam,Yamba
 yan,Mayangna
-yao,Yao (Africa)
+yao,Yao
 yap,Yapese
 yaq,Yaqui
 yar,Yabarana
@@ -10022,7 +10022,7 @@ yde,Yangum Dey
 ydg,Yidgha
 ydk,Yoidik
 yea,Ravula
-yec,Yenish
+yec,Yeniche
 yee,Yimas
 yei,Yeni
 yej,Yevanic
@@ -10031,7 +10031,7 @@ yer,Tarok
 yes,Yeskwa
 yet,Yetfa
 yeu,Yerukula
-yev,Yeri
+yev,Yapunda
 yey,Yeyi
 ygi,Yiningayi
 ygl,Yangum Gel
@@ -10046,7 +10046,7 @@ yhl,Hlepho Phowa
 yi,Yiddish
 yia,Yinggarda
 yif,Ache
-yig,Wusa
+yig,Wusa Nasu
 yii,Yidiny
 yij,Yindjibarndi
 yik,Dongshanba Lalo
@@ -10054,13 +10054,13 @@ yil,Yindjilandji
 yim,Yimchungru Naga
 yin,Yinchia
 yip,Pholo
-yiq,Micha
+yiq,Miqie
 yir,North Awyu
 yis,Yis
 yit,Eastern Lalu
-yiu,Lope
+yiu,Awu
 yiv,Northern Nisu
-yix,Axi
+yix,Axi Yi
 yiy,Yir-Yoront
 yiz,Azhe
 yka,Yakan
@@ -10076,7 +10076,7 @@ ykr,Yekora
 ykt,Kathu
 yku,Kuamasi
 yky,Yakoma
-yla,Ulwa (New Guinea)
+yla,Yaul
 ylb,Yaleba
 yle,Yele
 ylg,Yelogu
@@ -10084,10 +10084,10 @@ yli,Angguruk Yali
 yll,Yil
 ylm,Limi
 yln,Langnian Buyang
-ylo,Naruo
+ylo,Naluo Yi
 ylr,Yalarnnga
 ylu,Aribwaung
-yly,Nyelâyu
+yly,Nyâlayu
 ymb,Yambes
 ymc,Southern Muji
 ymd,Muda
@@ -10109,7 +10109,7 @@ ymz,Muzi
 yna,Aluo
 ynb,Yamben
 ynd,Yandruwandha
-yne,Lang
+yne,Lang'e
 yng,Yango
 ynk,Naukanski
 ynl,Yangulam
@@ -10150,12 +10150,12 @@ yra,Yerakai
 yrb,Yareba
 yre,Yaouré
 yri,Yarí
-yrk,Nenets
+yrk,Tundra Nenets
 yrk-for,Forest Nenets
 yrk-tun,Tundra Nenets
 yrl,Nheengatu
 yrn,Yerong
-yro,Ỹaroamë
+yro,Yaroamë
 yrw,Yarawata
 yry,Yarluyandi
 ysc,Jassic
@@ -10169,7 +10169,7 @@ ysr,Sirenik
 yss,Yessan-Mayo
 ysy,Sanie
 yta,Talu
-ytl,Toloza
+ytl,Tanglang
 ytp,Thopho
 ytw,Yout Wam
 yty,Yatay
@@ -10193,7 +10193,7 @@ yup,Yukpa
 yuq,Yuqui
 yur,Yurok
 yut,Yopno
-yuw,Yau (Finisterre)
+yuw,Finisterre Yau
 yux,Southern Yukaghir
 yuy,East Yugur
 yuz,Yuracare
@@ -10206,7 +10206,7 @@ ywn,Yawanawa
 ywq,Nasu
 ywr,Yawuru
 ywt,Xishanba Lalo
-ywu,Wumeng
+ywu,Wumeng Nasu
 yww,Yawarawarga
 yxa,Mayawali
 yxg,Yagara
@@ -10214,9 +10214,9 @@ yxl,Yarli
 yxm,Yinwum
 yxu,Yuyu
 yxy,Yabula Yabula
-yyu,Yau (Torricelli)
+yyu,Torricelli Yau
 yyz,Ayizi
-yzg,E
+yzg,E'ma Buyang
 yzk,Zokhuo
 za,Zhuang
 zaa,Sierra de Juárez Zapotec
@@ -10231,7 +10231,7 @@ zai,Isthmus Zapotec
 zaj,Zaramo
 zak,Zanaki
 zal,Zauzou
-zam,Central Mahuatlán Zapotec
+zam,Central Mahuatlán Zapoteco
 zao,Ozolotepec Zapotec
 zap,Zapotec
 zaq,Aloápam Zapotec
@@ -10390,7 +10390,7 @@ zpw,Zaniza Zapotec
 zpx,San Baltazar Loxicha Zapotec
 zpy,Mazaltepec Zapotec
 zpz,Texmelucan Zapotec
-zra,Gaya
+zra,Kaya
 zrg,Mirgan
 zrn,Zirenkel
 zro,Záparo
