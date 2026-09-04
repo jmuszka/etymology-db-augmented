@@ -35,13 +35,13 @@ class Etymology:
 
     @property
     def term_id(self) -> str:
-        return self.make_uuid(self.lang, self.term)
+        return self.make_uuid(self.lang, _fold_term(self.term))
 
     @property
     def related_term_id(self) -> Optional[str]:
         if not (self.related_lang_full and self.related_term):
             return
-        return self.make_uuid(self.related_lang_full, self.related_term)
+        return self.make_uuid(self.related_lang_full, _fold_term(self.related_term))
 
     @staticmethod
     def generate_root_tag() -> str:
@@ -79,6 +79,13 @@ def lang_dict() -> Dict[str, str]:
 
 def _fold(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+
+
+def _fold_term(s: str) -> str:
+    # Strip combining marks (e.g. stress accents like U+0301 in "орда́") so that
+    # accented and unaccented spellings hash to the same term_id and chains stay
+    # unbroken. Precomposed letters (é, ä, ...) are left intact.
+    return "".join(c for c in s if not unicodedata.combining(c))
 
 
 @lru_cache(maxsize=1)
