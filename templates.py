@@ -91,21 +91,62 @@ def parse_template(template_name: str, term: str, lang: str, template: Template)
     return _expand_multi_lang(etys)
 
 
+def _split_top_level_commas(s: str) -> List[str]:
+    parts = []
+    depth = 0
+    start = 0
+    for i, c in enumerate(s):
+        if c == "<":
+            depth += 1
+        elif c == ">":
+            depth = max(0, depth - 1)
+        elif c == "," and depth == 0:
+            parts.append(s[start:i].strip())
+            start = i + 1
+    parts.append(s[start:].strip())
+    return [p for p in parts if p]
+
+
+_ALT_FORM_RELTYPES = {
+    RelType.Inherited.value,
+    RelType.Derived.value,
+    RelType.Borrowed.value,
+    RelType.LearnedBorrowing.value,
+    RelType.SemiLearnedBorrowing.value,
+    RelType.OrthographicBorrowing.value,
+    RelType.UnadaptedBorrowing.value,
+    RelType.Calque.value,
+    RelType.SemanticLoan.value,
+    RelType.PhonoSemanticMatching.value,
+    RelType.BackForm.value,
+    RelType.Clipping.value,
+    RelType.Abbreviation.value,
+    RelType.Initialism.value,
+}
+
+
 def _expand_multi_lang(etys: List[Etymology]) -> List[Etymology]:
     """
-    Split etymology rows whose related_lang contains a comma-separated list of
-    language codes (e.g. {{cog|fo,is|...}}) into one row per language.
+    Normalize parsed rows:
+      * split related_lang on comma-separated language codes ({{cog|fo,is|...}});
+      * split related_term on top-level commas for derivation reltypes, so
+        alternative forms ({{bor|en|nl|orang-oetan,orang-oetang}}) become
+        separate rows that link to their own entries.
     """
     out = []
     for e in etys:
         rl = e.related_lang
         if rl and isinstance(rl, str) and "," in rl:
-            for code in rl.split(","):
-                code = code.strip()
-                if code:
-                    out.append(replace(e, related_lang=code))
+            codes = [c for c in (x.strip() for x in rl.split(",")) if c]
         else:
-            out.append(e)
+            codes = [rl]
+        rt = e.related_term
+        terms = _split_top_level_commas(rt) if (
+            isinstance(rt, str) and "," in rt and e.reltype in _ALT_FORM_RELTYPES
+        ) else [rt]
+        for code in codes:
+            for term in terms:
+                out.append(replace(e, related_lang=code, related_term=term))
     return out
 
 
@@ -244,6 +285,12 @@ def get_template_parser(template_name: str) -> Callable[[str, str, Template], Et
         "univ": derived_components,
         "pseudo-loan": derived_simple,
         "infix": derived_simple,
+        "redup": derived_simple,
+        "con": compound,
+        "lw": mention,
+        "displaced": mention,
+        "sound-symbolic": onomatopoeic,
+        "initialism": initialism,
         # Language-fixed affix/root templates
         "it-verb-obj": partial(_fixed_lang, code="it", reltype=RelType.Compound.value),
         "ar-root": partial(_fixed_lang, code="ar", reltype=RelType.Root.value),
@@ -257,6 +304,9 @@ def get_template_parser(template_name: str) -> Callable[[str, str, Template], Et
         "ar-passive participle": partial(_fixed_lang, code="ar", reltype=RelType.Derived.value),
         "es-verb-obj": partial(_fixed_lang, code="es", reltype=RelType.Compound.value),
         "km-affix": partial(_fixed_lang, code="km", reltype=RelType.Affix.value),
+        "sa-af": partial(_fixed_lang, code="sa", reltype=RelType.Affix.value),
+        "sa-com": partial(_fixed_lang, code="sa", reltype=RelType.Compound.value),
+        "it-deverbal": partial(_fixed_lang, code="it", reltype=RelType.Derived.value),
         "rendaku2": partial(_fixed_lang, code="ja", reltype=RelType.Derived.value),
         "zh-etym-short": partial(_fixed_lang, code="zh", reltype=RelType.Derived.value),
         "contraction": derived_simple,
