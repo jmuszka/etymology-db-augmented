@@ -38,6 +38,8 @@ SPOT_CHECKS = [
     ("Bluetooth", "English", "named_after", "English", "the king"),
     ("chocolate", "English", "borrowed_from", "Spanish", "chocolate"),
     ("chocolate", "English", "derived_from", "Classical Nahuatl", "chocolātl"),
+    ("orangutan", "English", "derived_from", "Malay", "orang utan"),
+    ("orangutan", "English", "borrowed_from", "Dutch", "orang-oetan"),
     ("abduction", "English", "has_suffix", "English", "-ion"),
     ("abduction", "English", "has_prefix_with_root", "English", "abduct"),
 ]
@@ -46,6 +48,7 @@ SPOT_CHECKS = [
 CROSS_PAGE_LINKS = [
     (("horde", "English", "derived_from", "Russian", "орда"), ("Russian", "орда")),
     (("coffee", "English", "derived_from", "Arabic", "قهوة"), ("Arabic", "قهوة")),
+    (("orangutan", "English", "derived_from", "Malay", "orang utan"), ("Malay", "orang utan")),
 ]
 
 
