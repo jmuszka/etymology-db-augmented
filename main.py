@@ -367,6 +367,13 @@ def inherited(t: Template) -> Generator[List[str], None, None]:
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level="INFO")
+    logging.basicConfig(
+        level="INFO",
+        format="%(asctime)s %(levelname)s %(message)s",
+        handlers=[
+            logging.FileHandler("etymology.log", mode="w"),
+            logging.StreamHandler(),
+        ],
+    )
     download(WIKTIONARY_URLS)
     write_all()
