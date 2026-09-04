@@ -8,3 +8,9 @@ dependencies = [
     "mwparserfromhell==0.6.5",
     "requests==2.31.0",
 ]
+
+[dependency-groups]
+dev = [
+    "polars>=1.0",
+    "numpy>=2.0",
+]
